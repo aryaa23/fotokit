@@ -3,22 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KecilFoto — Kompres & Pas Foto Gratis</title>
+<title>FotoKit — Kompres & Pas Foto Gratis</title>
 <meta name="description" content="Tools foto gratis buat orang awam: kompres foto, pas foto 3x4/4x6, ubah format. Semua proses di HP, foto tidak diupload.">
-<meta name="theme-color" content="#3478F6">
+<meta name="theme-color" content="#0F766E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-baru-192.png" type="image/png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0">
-<link rel="stylesheet" href="styles.css?v=23">
+<link rel="stylesheet" href="styles.css?v=24">
 </head>
 <body>
+<aside class="sidebar">
+  <b class="judul">Foto</b>
+  <button data-buka="kompres"><span class="material-symbols-rounded">compress</span> Kompres</button>
+  <button data-buka="pasfoto"><span class="material-symbols-rounded">badge</span> Pas Foto</button>
+  <button data-buka="bg"><span class="material-symbols-rounded">auto_fix_high</span> Hapus Background</button>
+  <button data-buka="potong"><span class="material-symbols-rounded">crop_rotate</span> Putar & Potong</button>
+  <button data-buka="format"><span class="material-symbols-rounded">swap_horiz</span> Ubah Format</button>
+  <b class="judul">Dokumen</b>
+  <button data-buka="pdf"><span class="material-symbols-rounded">picture_as_pdf</span> Foto jadi PDF</button>
+  <button data-buka="gabung"><span class="material-symbols-rounded">merge</span> Gabung PDF</button>
+  <button data-buka="kecilpdf"><span class="material-symbols-rounded">compress</span> Perkecil PDF</button>
+  <button data-buka="ocr"><span class="material-symbols-rounded">document_scanner</span> Foto jadi Teks</button>
+  <button data-buka="ttd"><span class="material-symbols-rounded">draw</span> Tanda Tangan</button>
+</aside>
 <header>
-  <img src="logo-baru.png?v=23" alt="" width="64" height="49">
-  <div><h1>kecil<span>foto</span></h1><p>Alat foto gratis, semua di HP</p></div>
+  <img src="logo-baru.png?v=24" alt="" width="64" height="49">
+  <div><h1>foto<span>kit</span></h1><p>Alat foto gratis, semua di HP</p></div>
 </header>
 <main>
   <p class="aman">Foto kamu diproses di HP ini saja. Tidak diupload ke mana pun.</p>
   <div id="beranda">
+    <div class="perkenalan"><div class="blob blob1"></div><div class="blob blob2"></div>
+      <h2>Foto & dokumen lamaran, <span>beres dari HP.</span></h2>
+      <p>Kompres foto, pas foto, gabung dan perkecil PDF, sampai tanda tangan. Gratis, tanpa daftar, semua diproses di HP kamu, tidak diupload ke mana pun.</p>
+      <button class="mulai" onclick="document.querySelector('.kategori').scrollIntoView({behavior:'smooth'})">Mulai</button>
+    </div>
     <h2 class="salam">Mau ngapain hari ini?</h2>
     <h3 class="kategori">Foto</h3>
     <div class="grid">
@@ -131,7 +150,7 @@
     <button id="btnTtd" class="utama">Unduh PNG transparan</button>
   </section>
 </main>
-<footer>Made with ☕ by <a href="https://linktr.ee/ryaagoods" target="_blank" rel="noopener">RyaaGoods</a><br><small>© 2026 kecilfoto</small></footer>
-<script src="app.js?v=23"></script>
+<footer>Made with ☕ by <a href="https://linktr.ee/ryaagoods" target="_blank" rel="noopener">RyaaGoods</a><br><small>© 2026 fotokit</small></footer>
+<script src="app.js?v=24"></script>
 </body>
 </html>

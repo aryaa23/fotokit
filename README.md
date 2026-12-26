@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="logo-full.png" width="420" alt="Logo KecilFoto">
+<img src="logo-full.png" width="420" alt="Logo FotoKit">
 
-# KecilFoto
+# FotoKit
 
 **Alat foto gratis, semua di HP.**
 
 Tools foto gratis buat orang awam. Semua proses di HP kamu, foto tidak diupload ke mana pun.
 
-[![Live](https://img.shields.io/badge/live-aryaa23.github.io%2Fkecilfoto-3478F6?style=flat-square)](https://aryaa23.github.io/kecilfoto/)
+[![Live](https://img.shields.io/badge/live-aryaa23.github.io%2Ffotokit-3478F6?style=flat-square)](https://aryaa23.github.io/fotokit/)
 [![PWA](https://img.shields.io/badge/PWA-installable-FFE28A?style=flat-square)](#)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 
@@ -18,7 +18,7 @@ Tools foto gratis buat orang awam. Semua proses di HP kamu, foto tidak diupload 
 
 ## Tentang
 
-KecilFoto adalah tools foto sederhana berbahasa Indonesia untuk kebutuhan sehari-hari: mengecilkan foto untuk upload lamaran, KTP, atau ijazah, membuat pas foto, mengubah format gambar, dan menghapus background. Tanpa daftar akun, tanpa iklan, tanpa upload.
+FotoKit adalah tools foto sederhana berbahasa Indonesia untuk kebutuhan sehari-hari: mengecilkan foto untuk upload lamaran, KTP, atau ijazah, membuat pas foto, mengubah format gambar, dan menghapus background. Tanpa daftar akun, tanpa iklan, tanpa upload.
 
 ## Fitur
 
@@ -42,11 +42,11 @@ Semua pemrosesan berjalan **lokal di browser perangkat pengguna**:
 
 ## Open source
 
-KecilFoto adalah proyek **open source berlisensi MIT**. Kode bebas dipelajari, dipakai, diubah, dan dibagikan dengan mencantumkan lisensi aslinya. Lihat file [LICENSE](LICENSE).
+FotoKit adalah proyek **open source berlisensi MIT**. Kode bebas dipelajari, dipakai, diubah, dan dibagikan dengan mencantumkan lisensi aslinya. Lihat file [LICENSE](LICENSE).
 
 ## Kredit & Inspirasi
 
-Kode KecilFoto ditulis sendiri, dengan ide dan library open source dari:
+Kode FotoKit ditulis sendiri, dengan ide dan library open source dari:
 
 - [Pic Smaller](https://github.com/joye61/pic-smaller) (MIT) — inspirasi kompres banyak foto sekaligus dan dukungan HEIC
 - [IMG.LY background-removal](https://github.com/imgly/background-removal-js) — model AI hapus background yang berjalan di browser
@@ -61,5 +61,5 @@ HTML, CSS, dan JavaScript polos tanpa framework dan tanpa backend. PWA yang bisa
 ---
 
 <div align="center">
-<sub>Made with ☕ by <a href="https://linktr.ee/ryaagoods">RyaaGoods</a> · © 2026 kecilfoto</sub>
+<sub>Made with ☕ by <a href="https://linktr.ee/ryaagoods">RyaaGoods</a> · © 2026 fotokit</sub>
 </div>
