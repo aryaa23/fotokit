@@ -4,7 +4,7 @@
 
 # KecilFoto
 
-**Kompres & pas foto, gratis.**
+**Alat foto gratis, semua di HP.**
 
 Tools foto gratis buat orang awam. Semua proses di HP kamu, foto tidak diupload ke mana pun.
 
