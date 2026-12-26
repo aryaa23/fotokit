@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="icon-192.png" width="120" alt="Logo KecilFoto">
+
 # KecilFoto
 
 **Kompres & pas foto gratis buat orang awam.**
