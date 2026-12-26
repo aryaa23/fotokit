@@ -28,4 +28,4 @@ button:focus-visible,a:focus-visible,.drop:focus-within{outline:3px solid #5eead
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .kotak{background:repeating-conic-gradient(#dfe7e3 0 25%,#fff 0 50%) 0 0/20px 20px}
-@media(max-width:480px){.tabs button{font-size:13px;padding:12px 2px}}
+@media(max-width:560px){.tabs{grid-template-columns:1fr 1fr}.tabs button{font-size:15px}}
