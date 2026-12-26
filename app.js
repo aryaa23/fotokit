@@ -129,21 +129,24 @@ $("#btnPdf").onclick=async()=>{
 };
 
 /* Putar & potong */
-let imgPotong=null,sudut=0,cermin=false,kotak=false;
+let imgPotong=null,sudut=0,cermin=false,kotak=false,zoomP=1;
 function gambarPotong(){
  if(!imgPotong)return;
  const c=$("#canvasPotong"),x=c.getContext("2d");
- let sw=imgPotong.naturalWidth,sh=imgPotong.naturalHeight,sx=0,sy=0;
- if(kotak){const s=Math.min(sw,sh);sx=(sw-s)/2;sy=(sh-s)/2;sw=sh=s}
+ let sw=imgPotong.naturalWidth/zoomP,sh=imgPotong.naturalHeight/zoomP,sx=(imgPotong.naturalWidth-sw)/2,sy=(imgPotong.naturalHeight-sh)/2;
+ if(kotak){const s=Math.min(sw,sh);sx+=(sw-s)/2;sy+=(sh-s)/2;sw=sh=s}
  const putar=sudut%180!==0;
  c.width=putar?sh:sw;c.height=putar?sw:sh;c.hidden=false;
  x.save();x.translate(c.width/2,c.height/2);x.rotate(sudut*Math.PI/180);x.scale(cermin?-1:1,1);
  x.drawImage(imgPotong,sx,sy,sw,sh,-sw/2,-sh/2,sw,sh);x.restore();
 }
-$("#filePotong").onchange=async e=>{const f=e.target.files[0];if(!f)return;imgPotong=await muat(f);sudut=0;cermin=false;kotak=false;$("#btnPotong").disabled=false;gambarPotong()};
+$("#filePotong").onchange=async e=>{const f=e.target.files[0];if(!f)return;imgPotong=await muat(f);sudut=0;cermin=false;kotak=false;zoomP=1;$("#zoomPotong").value=100;$("#btnPotong").disabled=false;gambarPotong()};
 $("#btnPutarKiri").onclick=()=>{sudut=(sudut+270)%360;gambarPotong()};
 $("#btnPutarKanan").onclick=()=>{sudut=(sudut+90)%360;gambarPotong()};
 $("#btnBalik").onclick=()=>{cermin=!cermin;gambarPotong()};
 $("#btnKotak").onclick=()=>{kotak=true;gambarPotong()};
-$("#btnAsli").onclick=()=>{sudut=0;cermin=false;kotak=false;gambarPotong()};
+$("#btnAsli").onclick=()=>{sudut=0;cermin=false;kotak=false;zoomP=1;$("#zoomPotong").value=100;gambarPotong()};
+$("#zoomPotong").oninput=e=>{zoomP=e.target.value/100;gambarPotong()};
+$("#btnZoomIn").onclick=()=>{const z=$("#zoomPotong");z.value=Math.min(300,+z.value+25);zoomP=z.value/100;gambarPotong()};
+$("#btnZoomOut").onclick=()=>{const z=$("#zoomPotong");z.value=Math.max(50,+z.value-25);zoomP=z.value/100;gambarPotong()};
 $("#btnPotong").onclick=async()=>{const blob=await canvasBlob($("#canvasPotong"),"image/jpeg",.92);const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="kecilfoto-potong.jpg";a.click()};

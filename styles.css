@@ -56,3 +56,11 @@ button:focus-visible,a:focus-visible,.drop:focus-within{outline:3px solid #b9cdf
 .ikon.oranye{background:#ffedd5;color:#ea580c}.ikon.pink{background:#fce7f3;color:#db2777}
 .kembali{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;font:inherit;font-weight:850;font-size:17px;color:var(--ink);cursor:pointer;padding:2px 0 14px}
 .kembali .material-symbols-rounded{color:var(--blue)}
+
+header{gap:14px;padding-top:30px}
+header img{width:74px}
+header h1{font-size:36px}
+header p{font-size:15px}
+.zoom{display:flex;align-items:center;gap:10px;justify-content:center;margin:6px 0 2px}
+.zoom button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#f7f8fa;font-size:22px;font-weight:800;cursor:pointer;color:var(--blue)}
+.zoom input{flex:1;max-width:240px;accent-color:var(--blue);height:36px}
