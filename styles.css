@@ -43,3 +43,16 @@ footer a{color:var(--blue);font-weight:800;text-decoration:none}
 button:focus-visible,a:focus-visible,.drop:focus-within{outline:3px solid #b9cdf5;outline-offset:2px}
 @media(max-width:420px){.tabs button{font-size:12.5px}header h1{font-size:29px}section{padding:18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.salam{font-size:21px;font-weight:850;margin:6px 2px 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kartu{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 16px;text-align:left;cursor:pointer;box-shadow:0 10px 28px rgba(37,43,54,.06);transition:all .2s;font-family:inherit}
+.kartu:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(37,43,54,.1)}
+.kartu b{display:block;font-size:16.5px;margin:12px 0 3px;color:var(--ink)}
+.kartu small{color:var(--muted);font-weight:600;line-height:1.45}
+.ikon{display:inline-flex;width:48px;height:48px;border-radius:16px;align-items:center;justify-content:center}
+.ikon .material-symbols-rounded{font-size:27px}
+.ikon.biru{background:#e3edff;color:#3478F6}.ikon.merah{background:#ffe4e6;color:#e11d48}
+.ikon.ungu{background:#ede9fe;color:#7c3aed}.ikon.hijau{background:#dcfce7;color:#16a34a}
+.ikon.oranye{background:#ffedd5;color:#ea580c}.ikon.pink{background:#fce7f3;color:#db2777}
+.kembali{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;font:inherit;font-weight:850;font-size:17px;color:var(--ink);cursor:pointer;padding:2px 0 14px}
+.kembali .material-symbols-rounded{color:var(--blue)}

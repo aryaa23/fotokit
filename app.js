@@ -1,6 +1,8 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const kb=n=>n>=1048576?(n/1048576).toFixed(2)+" MB":Math.round(n/1024)+" KB";
-$$(".tabs button").forEach(b=>b.onclick=()=>{$$(".tabs button").forEach(x=>x.classList.toggle("aktif",x===b));["kompres","pasfoto","format","bg"].forEach(t=>$("#tab-"+t).hidden=t!==b.dataset.tab)});
+const SEMUA=["kompres","pasfoto","format","bg","pdf","potong"];
+$$("[data-buka]").forEach(b=>b.onclick=()=>{$("#beranda").hidden=true;SEMUA.forEach(t=>$("#tab-"+t).hidden=t!==b.dataset.buka);window.scrollTo({top:0,behavior:"smooth"})});
+$$("[data-kembali]").forEach(b=>b.onclick=()=>{SEMUA.forEach(t=>$("#tab-"+t).hidden=true);$("#beranda").hidden=false;window.scrollTo({top:0,behavior:"smooth"})});
 function chips(id){const el=$(id);el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;[...el.children].forEach(x=>x.classList.toggle("aktif",x===b))});return()=>el.querySelector(".aktif")}
 const target=chips("#targetChips"), ukuran=chips("#ukuranChips"), latar=chips("#latarChips"), fmt=chips("#formatChips");
 function muat(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>res(img);img.onerror=rej;img.src=URL.createObjectURL(file)})}
@@ -55,18 +57,29 @@ $("#btnKompres").onclick=async()=>{
 };
 
 /* Pas foto */
-let imgP=null,geserX=0,geserY=0;
+let imgP=null,geserX=0,geserY=0,filePasAsli=null;
 async function gambarPas(){if(!imgP)return;const u=ukuran(),w=+u.dataset.w,h=+u.dataset.h,c=$("#canvasPas");c.width=w;c.height=h;c.hidden=false;const x=c.getContext("2d");const bg=latar().dataset.bg;
  if(bg){x.fillStyle=bg;x.fillRect(0,0,w,h)}
  const s=Math.max(w/imgP.naturalWidth,h/imgP.naturalHeight),dw=imgP.naturalWidth*s,dh=imgP.naturalHeight*s;
  x.drawImage(imgP,(w-dw)/2+geserX,(h-dh)/2+geserY,dw,dh)}
-$("#filePas").onchange=async e=>{const f=e.target.files[0];if(!f)return;imgP=await muat(f);geserX=geserY=0;$("#btnPas").disabled=false;$("#unduhPas").hidden=true;gambarPas()};
+$("#filePas").onchange=async e=>{const f=e.target.files[0];if(!f)return;filePasAsli=f;imgP=await muat(f);geserX=geserY=0;$("#btnPas").disabled=false;$("#unduhPas").hidden=true;gambarPas()};
 $("#ukuranChips").addEventListener("click",gambarPas);$("#latarChips").addEventListener("click",gambarPas);
 let seret=null;const cv=$("#canvasPas");
 cv.addEventListener("pointerdown",e=>{seret={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener("pointermove",e=>{if(!seret)return;const r=cv.getBoundingClientRect(),k=cv.width/r.width;geserX+=(e.clientX-seret.x)*k;geserY+=(e.clientY-seret.y)*k;seret={x:e.clientX,y:e.clientY};gambarPas()});
 cv.addEventListener("pointerup",()=>seret=null);
-$("#btnPas").onclick=async()=>{await gambarPas();const blob=await canvasBlob(cv,"image/jpeg",.92);const a=$("#unduhPas");a.href=URL.createObjectURL(blob);a.hidden=false;a.click()};
+$("#btnPas").onclick=async()=>{
+ const btn=$("#btnPas"),bg=latar().dataset.bg,a=$("#unduhPas");
+ if(bg&&filePasAsli){
+  btn.disabled=true;btn.textContent="Menghapus latar lama...";
+  try{
+   const {removeBackground}=await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm");
+   const bersih=await removeBackground(filePasAsli,{model:"isnet_quint8"});
+   imgP=await muat(bersih);
+  }catch(e){/* gagal: pakai foto asli */}
+  btn.disabled=false;btn.textContent="Buat pas foto";
+ }
+ await gambarPas();const blob=await canvasBlob(cv,"image/jpeg",.92);a.href=URL.createObjectURL(blob);a.hidden=false;a.click()};
 
 /* Format */
 let imgF=null;
@@ -94,3 +107,43 @@ $$(".drop").forEach(d=>{
  d.addEventListener("dragleave",()=>d.classList.remove("sereting"));
  d.addEventListener("drop",e=>{e.preventDefault();d.classList.remove("sereting");const input=d.querySelector("input[type=file]");if(input&&e.dataTransfer.files.length){input.files=e.dataTransfer.files;input.dispatchEvent(new Event("change"))}});
 });
+
+/* Foto jadi PDF */
+let daftarPdf=[];
+$("#filePdf").onchange=e=>{daftarPdf=[...e.target.files];$("#infoPdf").textContent=daftarPdf.length?daftarPdf.length+" foto dipilih":"";$("#btnPdf").disabled=!daftarPdf.length;$("#unduhPdf").hidden=true};
+$("#btnPdf").onclick=async()=>{
+ const btn=$("#btnPdf");btn.disabled=true;btn.textContent="Membuat PDF...";
+ try{
+  if(!window.jspdf)await new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js";s.onload=res;s.onerror=rej;document.head.append(s)});
+  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:"mm",format:"a4"});
+  for(let i=0;i<daftarPdf.length;i++){
+   const img=await muat(daftarPdf[i]),c=gambar(img,img.naturalWidth,img.naturalHeight,"#fff");
+   const url=c.toDataURL("image/jpeg",.9),r=Math.min(190/img.naturalWidth,277/img.naturalHeight);
+   if(i)doc.addPage();
+   doc.addImage(url,"JPEG",(210-img.naturalWidth*r)/2,(297-img.naturalHeight*r)/2,img.naturalWidth*r,img.naturalHeight*r);
+  }
+  const a=$("#unduhPdf");a.href=URL.createObjectURL(doc.output("blob"));a.hidden=false;a.click();
+  $("#infoPdf").textContent="Berhasil, PDF "+daftarPdf.length+" halaman sudah dibuat.";
+ }catch(e){$("#infoPdf").textContent="Gagal membuat PDF, cek koneksi lalu coba lagi."}
+ btn.disabled=false;btn.textContent="Buat PDF";
+};
+
+/* Putar & potong */
+let imgPotong=null,sudut=0,cermin=false,kotak=false;
+function gambarPotong(){
+ if(!imgPotong)return;
+ const c=$("#canvasPotong"),x=c.getContext("2d");
+ let sw=imgPotong.naturalWidth,sh=imgPotong.naturalHeight,sx=0,sy=0;
+ if(kotak){const s=Math.min(sw,sh);sx=(sw-s)/2;sy=(sh-s)/2;sw=sh=s}
+ const putar=sudut%180!==0;
+ c.width=putar?sh:sw;c.height=putar?sw:sh;c.hidden=false;
+ x.save();x.translate(c.width/2,c.height/2);x.rotate(sudut*Math.PI/180);x.scale(cermin?-1:1,1);
+ x.drawImage(imgPotong,sx,sy,sw,sh,-sw/2,-sh/2,sw,sh);x.restore();
+}
+$("#filePotong").onchange=async e=>{const f=e.target.files[0];if(!f)return;imgPotong=await muat(f);sudut=0;cermin=false;kotak=false;$("#btnPotong").disabled=false;gambarPotong()};
+$("#btnPutarKiri").onclick=()=>{sudut=(sudut+270)%360;gambarPotong()};
+$("#btnPutarKanan").onclick=()=>{sudut=(sudut+90)%360;gambarPotong()};
+$("#btnBalik").onclick=()=>{cermin=!cermin;gambarPotong()};
+$("#btnKotak").onclick=()=>{kotak=true;gambarPotong()};
+$("#btnAsli").onclick=()=>{sudut=0;cermin=false;kotak=false;gambarPotong()};
+$("#btnPotong").onclick=async()=>{const blob=await canvasBlob($("#canvasPotong"),"image/jpeg",.92);const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="kecilfoto-potong.jpg";a.click()};
