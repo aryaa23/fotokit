@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KecilFoto — Kompres & Pas Foto Gratis</title>
 <meta name="description" content="Tools foto gratis buat orang awam: kompres foto, pas foto 3x4/4x6, ubah format. Semua proses di HP, foto tidak diupload.">
-<meta name="theme-color" content="#0b6bff">
+<meta name="theme-color" content="#1769E8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
 <header>
-  <img src="logo-mark.png?v=13" alt="" width="64" height="49">
+  <img src="logo-mark.png?v=14" alt="" width="64" height="49">
   <div><h1>kecil<span>foto</span></h1><p>Kompres &amp; pas foto, gratis</p></div>
 </header>
 <main>
@@ -21,11 +21,11 @@
     <button data-tab="kompres" class="aktif">Kompres</button>
     <button data-tab="pasfoto">Pas Foto</button>
     <button data-tab="format">Ubah Format</button>
-    <button data-tab="bg">Hapus Background</button>
+    <button data-tab="bg">Hapus</button>
   </nav>
 
   <section id="tab-kompres">
-    <label class="drop"><input type="file" id="fileKompres" accept="image/*,.heic,.heif" multiple hidden><span>Pilih foto</span><small>Bisa banyak sekaligus · JPG, PNG, WebP, HEIC</small></label>
+    <label class="drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><input type="file" id="fileKompres" accept="image/*,.heic,.heif" multiple hidden><span>Pilih foto</span><small>Bisa banyak sekaligus · JPG, PNG, WebP, HEIC</small></label>
     <img id="prevKompres" class="prev" hidden alt="Pratinjau foto">
     <p id="infoKompres" class="info"></p>
     <div class="chips" id="targetChips">
@@ -33,12 +33,12 @@
       <button data-kb="500">500 KB</button><button data-kb="1024">1 MB</button>
     </div>
     <button id="btnKompres" class="utama" disabled>Kecilkan foto</button>
-    <p id="hasilKompres" class="info"></p>
+    <p id="hasilKompres" class="info"></p><div id="daftarHasil"></div><button id="btnSemua" class="utama" hidden>Unduh semua foto</button>
     <a id="unduhKompres" class="unduh" hidden download="kecilfoto.jpg">Unduh hasil</a>
   </section>
 
   <section id="tab-pasfoto" hidden>
-    <label class="drop"><input type="file" id="filePas" accept="image/*" hidden><span>Pilih foto wajah</span><small>Foto tegak, wajah di tengah</small></label>
+    <label class="drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><input type="file" id="filePas" accept="image/*" hidden><span>Pilih foto wajah</span><small>Foto tegak, wajah di tengah</small></label>
     <div class="chips" id="ukuranChips">
       <button data-w="236" data-h="354">2×3</button>
       <button data-w="354" data-h="472" class="aktif">3×4</button>
@@ -56,7 +56,7 @@
   </section>
 
   <section id="tab-format" hidden>
-    <label class="drop"><input type="file" id="fileFormat" accept="image/*" hidden><span>Pilih foto</span><small>Ubah ke JPG, PNG, atau WebP</small></label>
+    <label class="drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><input type="file" id="fileFormat" accept="image/*" hidden><span>Pilih foto</span><small>Ubah ke JPG, PNG, atau WebP</small></label>
     <img id="prevFormat" class="prev" hidden alt="Pratinjau foto">
     <div class="chips" id="formatChips">
       <button data-fmt="image/jpeg" data-ext="jpg" class="aktif">JPG</button>
@@ -67,7 +67,7 @@
     <a id="unduhFormat" class="unduh" hidden>Unduh hasil</a>
   </section>
   <section id="tab-bg" hidden>
-    <label class="drop"><input type="file" id="fileBg" accept="image/*" hidden><span>Pilih foto</span><small>Background dihapus otomatis, hasil PNG transparan</small></label>
+    <label class="drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><input type="file" id="fileBg" accept="image/*" hidden><span>Pilih foto</span><small>Background dihapus otomatis, hasil PNG transparan</small></label>
     <img id="prevBg" class="prev" hidden alt="Pratinjau foto">
     <p id="infoBg" class="info">Pertama kali pakai, aplikasi mengunduh model AI ringan sekitar 10 MB. Foto tetap diproses di HP ini.</p>
     <button id="btnBg" class="utama" disabled>Hapus background</button>
@@ -75,7 +75,7 @@
     <a id="unduhBg" class="unduh" hidden download="tanpa-background.png">Unduh PNG transparan</a>
   </section>
 </main>
-<footer>Dibuat oleh <a href="https://github.com/aryaa23">Arya (RyaaGoods)</a> · Gratis, tanpa daftar<br><small>Terinspirasi <a href="https://github.com/joye61/pic-smaller" target="_blank" rel="noopener">Pic Smaller</a> (MIT) · Kredit lengkap di repo</small></footer>
-<script src="app.js?v=13"></script>
+<footer>Made with kopi ☕ oleh <a href="https://github.com/aryaa23">Arya (RyaaGoods)</a><br><small>Gratis, tanpa daftar · Terinspirasi <a href="https://github.com/joye61/pic-smaller" target="_blank" rel="noopener">Pic Smaller</a> (MIT)</small></footer>
+<script src="app.js?v=14"></script>
 </body>
 </html>

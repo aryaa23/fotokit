@@ -40,14 +40,17 @@ $("#btnKompres").onclick=async()=>{
    const a=document.createElement("a");
    a.href=URL.createObjectURL(blob);
    a.download=file.name.replace(/\.[^.]+$/,"")+"-kecil.jpg";
-   a.innerHTML=`<span>${file.name}</span><b>${kb(file.size)} → ${kb(blob.size)}</b>`;
+   const hemat=Math.max(0,Math.round((1-blob.size/file.size)*100));
+   a.innerHTML=`<img alt=""><span>${file.name}</span><span class="hemat"><b>${kb(file.size)} → ${kb(blob.size)}</b><small>hemat ${hemat}% · unduh</small></span>`;
+   a.querySelector("img").src=a.href;
    wadah.append(a);selesai++;
    if(daftarK.length===1)a.click();
   }catch(err){
    const d=document.createElement("a");d.innerHTML=`<span>${file.name}</span><b>gagal, coba foto lain</b>`;wadah.append(d);
   }
  }
- $("#hasilKompres").textContent=daftarK.length===1?"Hasil langsung terunduh.":`${selesai} foto selesai, ketuk tiap baris buat unduh.`;
+ $("#hasilKompres").textContent=selesai?`Berhasil, ${selesai} foto sudah dikecilkan.`:"Gagal, coba foto lain ya.";
+ $("#btnSemua").hidden=selesai<2;
  btn.disabled=false;btn.textContent="Kecilkan foto";
 };
 
@@ -84,3 +87,10 @@ $("#btnBg").onclick=async()=>{const btn=$("#btnBg"),info=$("#infoBg");btn.disabl
   const a=$("#unduhBg");a.href=url;a.hidden=false;info.textContent="Berhasil, background sudah transparan.";
  }catch(err){info.textContent="Gagal memproses. Cek koneksi lalu coba lagi, atau pakai foto yang lebih kecil."}
  btn.disabled=false;btn.textContent="Hapus background"};
+
+$("#btnSemua").onclick=()=>{[...$("#daftarHasil").querySelectorAll("a[download]")].forEach((a,i)=>setTimeout(()=>a.click(),i*400))};
+$$(".drop").forEach(d=>{
+ d.addEventListener("dragover",e=>{e.preventDefault();d.classList.add("sereting")});
+ d.addEventListener("dragleave",()=>d.classList.remove("sereting"));
+ d.addEventListener("drop",e=>{e.preventDefault();d.classList.remove("sereting");const input=d.querySelector("input[type=file]");if(input&&e.dataTransfer.files.length){input.files=e.dataTransfer.files;input.dispatchEvent(new Event("change"))}});
+});
