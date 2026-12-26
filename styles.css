@@ -33,3 +33,5 @@ button:focus-visible,a:focus-visible,.drop:focus-within{outline:3px solid var(--
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 main{max-width:520px}section{border-radius:18px}.aman{font-size:13.5px}.tabs{gap:8px}.drop{padding:34px 12px;background:#f5f9ff}header h1{font-size:32px}
+
+[hidden]{display:none!important}
