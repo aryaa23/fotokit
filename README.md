@@ -22,6 +22,7 @@ KecilFoto adalah tools foto sederhana berbahasa Indonesia untuk kebutuhan sehari
 - **Kompres foto** — target 100 KB, 200 KB, 500 KB, atau 1 MB, otomatis menyesuaikan kualitas dan ukuran
 - **Pas foto** — ukuran 2×3, 3×4, 4×6, latar merah atau biru, posisi wajah bisa digeser
 - **Ubah format** — JPG, PNG, dan WebP
+- **Hapus background** — otomatis dengan model AI yang berjalan di HP, hasil PNG transparan
 
 ## Teknologi
 

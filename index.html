@@ -21,6 +21,7 @@
     <button data-tab="kompres" class="aktif">Kompres</button>
     <button data-tab="pasfoto">Pas Foto</button>
     <button data-tab="format">Ubah Format</button>
+    <button data-tab="bg">Hapus Background</button>
   </nav>
 
   <section id="tab-kompres">
@@ -64,6 +65,14 @@
     </div>
     <button id="btnFormat" class="utama" disabled>Ubah format</button>
     <a id="unduhFormat" class="unduh" hidden>Unduh hasil</a>
+  </section>
+  <section id="tab-bg" hidden>
+    <label class="drop"><input type="file" id="fileBg" accept="image/*" hidden><span>Pilih foto</span><small>Background dihapus otomatis, hasil PNG transparan</small></label>
+    <img id="prevBg" class="prev" hidden alt="Pratinjau foto">
+    <p id="infoBg" class="info">Pertama kali pakai, aplikasi mengunduh model AI sekitar 40 MB. Foto tetap diproses di HP ini.</p>
+    <button id="btnBg" class="utama" disabled>Hapus background</button>
+    <img id="hasilBg" class="prev kotak" hidden alt="Hasil tanpa background">
+    <a id="unduhBg" class="unduh" hidden download="tanpa-background.png">Unduh PNG transparan</a>
   </section>
 </main>
 <footer>Dibuat oleh <a href="https://github.com/aryaa23">Arya (RyaaGoods)</a> · Gratis, tanpa daftar</footer>
