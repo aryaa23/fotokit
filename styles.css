@@ -46,3 +46,15 @@ footer a{color:var(--blue);font-weight:850}
 [hidden]{display:none!important}
 button:focus-visible,a:focus-visible,.drop:focus-within{outline:3px solid var(--blue);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+body{background:radial-gradient(circle at 8% 12%,#ffe58a 0 34px,transparent 35px),radial-gradient(circle at 94% 20%,#bcd7ff 0 42px,transparent 43px),radial-gradient(circle at 88% 82%,#ffd1dc 0 30px,transparent 31px),var(--cream)}
+header h1{transform:rotate(-1deg)}
+.tabs button:nth-child(1).aktif{background:var(--yellow)}
+.tabs button:nth-child(2).aktif{background:#ffb3c1}
+.tabs button:nth-child(3).aktif{background:#a7f3d0}
+.tabs button:nth-child(4).aktif{background:#c4b5fd}
+section{border-radius:26px}
+.drop{background:linear-gradient(135deg,#eaf2ff,#fff3bf)}
+.aman{background:#fff7cc}
+.chips button:nth-child(odd).aktif{background:var(--blue)}
+footer{font-size:15px}
