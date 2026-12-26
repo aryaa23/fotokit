@@ -105,3 +105,11 @@ header img{animation:melayang 3.2s ease-in-out infinite}
 @keyframes muncul{from{opacity:.35;transform:translateY(10px)}to{opacity:1;transform:none}}
 header img{width:86px}
 .sidebar button{white-space:nowrap}
+
+.stripbawah{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:flex;gap:4px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 16px 38px rgba(19,42,39,.16)}
+.stripbawah button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;font:inherit;font-size:12px;font-weight:800;color:var(--muted);padding:7px 0;border-radius:999px;cursor:pointer}
+.stripbawah button.aktif{background:var(--soft);color:var(--blue)}
+.stripbawah .material-symbols-rounded{font-size:23px}
+body{padding-bottom:86px}
+@media(min-width:900px){.stripbawah{display:none}body{padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){.kartu{opacity:1!important;animation:none!important}header img,.blob,.mulai{animation:none!important}}

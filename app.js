@@ -240,3 +240,10 @@ cvP.addEventListener("pointermove",e=>{
  }});
 const lepasP=e=>{jari.delete(e.pointerId);if(jari.size<2)jarakAwal=0;if(!jari.size)seretP=null};
 cvP.addEventListener("pointerup",lepasP);cvP.addEventListener("pointercancel",lepasP);
+
+$$("[data-strip]").forEach(b=>b.onclick=()=>{
+ SEMUA.forEach(t=>$("#tab-"+t).hidden=true);$("#beranda").hidden=false;
+ $$("[data-strip]").forEach(x=>x.classList.toggle("aktif",x===b));
+ const tujuan=b.dataset.strip==="foto"?$$(".kategori")[0]:b.dataset.strip==="dokumen"?$$(".kategori")[1]:null;
+ window.scrollTo({top:tujuan?tujuan.offsetTop-16:0,behavior:"smooth"});
+});
