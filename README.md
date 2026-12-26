@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="logo-mark2.png" width="180" alt="Logo KecilFoto">
+<img src="logo-full.png" width="420" alt="Logo KecilFoto">
 
 # KecilFoto
 
