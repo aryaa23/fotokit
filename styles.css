@@ -113,3 +113,11 @@ header img{width:86px}
 body{padding-bottom:86px}
 @media(min-width:900px){.stripbawah{display:none}body{padding-bottom:0}}
 @media(prefers-reduced-motion:reduce){.kartu{opacity:1!important;animation:none!important}header img,.blob,.mulai{animation:none!important}}
+
+/* Rapikan beranda v28 */
+body{background:#F5F9F8;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.stripbawah{left:0;right:0;bottom:0;border-radius:0;border-left:0;border-right:0;border-bottom:0;background:#fff;backdrop-filter:none;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.grid .kartu:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;align-items:center;text-align:left;gap:14px}
+.grid .kartu:last-child:nth-child(odd) .ikon{flex:none}
+.perkenalan{padding:20px}
+@media(min-width:900px){body{padding-bottom:0}}
