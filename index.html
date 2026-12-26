@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KecilFoto — Kompres & Pas Foto Gratis</title>
+<meta name="description" content="Tools foto gratis buat orang awam: kompres foto, pas foto 3x4/4x6, ubah format. Semua proses di HP, foto tidak diupload.">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <img src="icon.svg" alt="" width="44" height="44">
+  <div><h1>KecilFoto</h1><p>Kompres &amp; pas foto, gratis</p></div>
+</header>
+<main>
+  <p class="aman">Foto kamu diproses di HP ini saja. Tidak diupload ke mana pun.</p>
+  <nav class="tabs" role="tablist">
+    <button data-tab="kompres" class="aktif">Kompres</button>
+    <button data-tab="pasfoto">Pas Foto</button>
+    <button data-tab="format">Ubah Format</button>
+  </nav>
+
+  <section id="tab-kompres">
+    <label class="drop"><input type="file" id="fileKompres" accept="image/*" hidden><span>Pilih foto</span><small>JPG, PNG, WebP dari galeri</small></label>
+    <img id="prevKompres" class="prev" hidden alt="Pratinjau foto">
+    <p id="infoKompres" class="info"></p>
+    <div class="chips" id="targetChips">
+      <button data-kb="100">100 KB</button><button data-kb="200" class="aktif">200 KB</button>
+      <button data-kb="500">500 KB</button><button data-kb="1024">1 MB</button>
+    </div>
+    <button id="btnKompres" class="utama" disabled>Kecilkan foto</button>
+    <p id="hasilKompres" class="info"></p>
+    <a id="unduhKompres" class="unduh" hidden download="kecilfoto.jpg">Unduh hasil</a>
+  </section>
+
+  <section id="tab-pasfoto" hidden>
+    <label class="drop"><input type="file" id="filePas" accept="image/*" hidden><span>Pilih foto wajah</span><small>Foto tegak, wajah di tengah</small></label>
+    <div class="chips" id="ukuranChips">
+      <button data-w="236" data-h="354">2×3</button>
+      <button data-w="354" data-h="472" class="aktif">3×4</button>
+      <button data-w="472" data-h="709">4×6</button>
+    </div>
+    <div class="chips" id="latarChips">
+      <button data-bg="#c0392b" class="aktif">Latar merah</button>
+      <button data-bg="#2456a6">Latar biru</button>
+      <button data-bg="">Tanpa ganti latar</button>
+    </div>
+    <canvas id="canvasPas" class="prev" hidden></canvas>
+    <p class="info">Geser foto untuk atur posisi wajah.</p>
+    <button id="btnPas" class="utama" disabled>Buat pas foto</button>
+    <a id="unduhPas" class="unduh" hidden download="pasfoto.jpg">Unduh pas foto</a>
+  </section>
+
+  <section id="tab-format" hidden>
+    <label class="drop"><input type="file" id="fileFormat" accept="image/*" hidden><span>Pilih foto</span><small>Ubah ke JPG, PNG, atau WebP</small></label>
+    <img id="prevFormat" class="prev" hidden alt="Pratinjau foto">
+    <div class="chips" id="formatChips">
+      <button data-fmt="image/jpeg" data-ext="jpg" class="aktif">JPG</button>
+      <button data-fmt="image/png" data-ext="png">PNG</button>
+      <button data-fmt="image/webp" data-ext="webp">WebP</button>
+    </div>
+    <button id="btnFormat" class="utama" disabled>Ubah format</button>
+    <a id="unduhFormat" class="unduh" hidden>Unduh hasil</a>
+  </section>
+</main>
+<footer>Dibuat oleh <a href="https://github.com/aryaa23">Arya (RyaaGoods)</a> · Gratis, tanpa daftar</footer>
+<script src="app.js"></script>
+</body>
+</html>
