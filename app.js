@@ -7,12 +7,49 @@ function muat(file){return new Promise((res,rej)=>{const img=new Image();img.onl
 function canvasBlob(c,type,q){return new Promise(r=>c.toBlob(r,type,q))}
 function gambar(img,w,h,bg){const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");if(bg){x.fillStyle=bg;x.fillRect(0,0,w,h)}x.drawImage(img,0,0,w,h);return c}
 
-/* Kompres */
-let imgK=null,fileK=null;
-$("#fileKompres").onchange=async e=>{fileK=e.target.files[0];if(!fileK)return;imgK=await muat(fileK);const p=$("#prevKompres");p.src=imgK.src;p.hidden=false;$("#infoKompres").textContent=`Ukuran sekarang ${kb(fileK.size)} · ${imgK.naturalWidth}×${imgK.naturalHeight}px`;$("#btnKompres").disabled=false;$("#unduhKompres").hidden=true;$("#hasilKompres").textContent=""};
-$("#btnKompres").onclick=async()=>{const maks=+target().dataset.kb*1024;let skala=1,q=.85,blob=null;
- for(let i=0;i<24;i++){const w=Math.max(1,Math.round(imgK.naturalWidth*skala)),h=Math.max(1,Math.round(imgK.naturalHeight*skala));blob=await canvasBlob(gambar(imgK,w,h,"#fff"),"image/jpeg",q);if(blob.size<=maks)break;if(q>.35)q-=.1;else skala*=.8}
- const a=$("#unduhKompres");a.href=URL.createObjectURL(blob);a.hidden=false;$("#hasilKompres").textContent=`Hasil ${kb(blob.size)} (dari ${kb(fileK.size)})`;a.click()};
+/* Kompres: bisa banyak foto sekaligus, termasuk HEIC dari iPhone */
+let daftarK=[];
+async function siapkan(file){
+ if(/heic|heif/i.test(file.type)||/\.(heic|heif)$/i.test(file.name)){
+  if(!window.heic2any)await new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js";s.onload=res;s.onerror=rej;document.head.append(s)});
+  const blob=await heic2any({blob:file,toType:"image/jpeg",quality:.92});
+  return new File([Array.isArray(blob)?blob[0]:blob],file.name.replace(/\.(heic|heif)$/i,".jpg"),{type:"image/jpeg"});
+ }
+ return file;
+}
+$("#fileKompres").onchange=async e=>{
+ daftarK=[...e.target.files];if(!daftarK.length)return;
+ const p=$("#prevKompres");p.hidden=true;$("#daftarHasil").innerHTML="";$("#hasilKompres").textContent="";
+ $("#infoKompres").textContent=daftarK.length===1?`1 foto dipilih · ${kb(daftarK[0].size)}`:`${daftarK.length} foto dipilih · total ${kb(daftarK.reduce((t,f)=>t+f.size,0))}`;
+ $("#btnKompres").disabled=false;$("#unduhKompres").hidden=true;
+};
+async function kecilkan(file,maks){
+ const siap=await siapkan(file),img=await muat(siap);
+ let skala=1,q=.85,blob=null;
+ for(let i=0;i<24;i++){const w=Math.max(1,Math.round(img.naturalWidth*skala)),h=Math.max(1,Math.round(img.naturalHeight*skala));blob=await canvasBlob(gambar(img,w,h,"#fff"),"image/jpeg",q);if(blob.size<=maks)break;if(q>.35)q-=.1;else skala*=.8}
+ return blob;
+}
+$("#btnKompres").onclick=async()=>{
+ const btn=$("#btnKompres"),maks=+target().dataset.kb*1024,wadah=$("#daftarHasil");
+ btn.disabled=true;wadah.innerHTML="";
+ let selesai=0;
+ for(const file of daftarK){
+  btn.textContent=`Memproses ${selesai+1}/${daftarK.length}...`;
+  try{
+   const blob=await kecilkan(file,maks);
+   const a=document.createElement("a");
+   a.href=URL.createObjectURL(blob);
+   a.download=file.name.replace(/\.[^.]+$/,"")+"-kecil.jpg";
+   a.innerHTML=`<span>${file.name}</span><b>${kb(file.size)} → ${kb(blob.size)}</b>`;
+   wadah.append(a);selesai++;
+   if(daftarK.length===1)a.click();
+  }catch(err){
+   const d=document.createElement("a");d.innerHTML=`<span>${file.name}</span><b>gagal, coba foto lain</b>`;wadah.append(d);
+  }
+ }
+ $("#hasilKompres").textContent=daftarK.length===1?"Hasil langsung terunduh.":`${selesai} foto selesai, ketuk tiap baris buat unduh.`;
+ btn.disabled=false;btn.textContent="Kecilkan foto";
+};
 
 /* Pas foto */
 let imgP=null,geserX=0,geserY=0;
