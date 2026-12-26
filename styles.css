@@ -96,3 +96,12 @@ header img{animation:melayang 3.2s ease-in-out infinite}
  .sidebar button:hover{background:var(--soft);color:var(--blue)}
  .sidebar .material-symbols-rounded{color:var(--blue)}
 }
+
+.material-symbols-rounded{font-size:0}
+.material-symbols-rounded{font-variation-settings:'FILL' 1}
+.ikon .material-symbols-rounded{font-size:27px}
+.kembali .material-symbols-rounded,.sidebar .material-symbols-rounded{font-size:24px}
+.kartu{animation-duration:.4s}
+@keyframes muncul{from{opacity:.35;transform:translateY(10px)}to{opacity:1;transform:none}}
+header img{width:86px}
+.sidebar button{white-space:nowrap}
