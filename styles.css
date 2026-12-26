@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 :root{--biru:#0b6bff;--ungu:#7c3aed;--merah:#e11d2e;--kuning:#ffd23f;--krem:#fff7e6;--hitam:#101828;--muted:#475467}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--krem);color:var(--hitam);font-size:16px}
-header{display:flex;gap:14px;align-items:center;padding:20px 16px 8px;max-width:560px;margin:auto}
+header{display:flex;gap:14px;align-items:center;padding:24px 16px 4px;max-width:560px;margin:auto}
 header img{border:2px solid var(--hitam);border-radius:14px;box-shadow:3px 3px 0 var(--hitam);background:#fff}
 header h1{margin:0;font-size:30px;font-weight:900;letter-spacing:-.5px}
 header h1 span{color:var(--biru)}
@@ -12,7 +12,7 @@ main{max-width:560px;margin:auto;padding:12px 16px 28px}
 .tabs button{border:2px solid var(--hitam);background:#fff;padding:13px 4px;border-radius:12px;font-size:15px;font-weight:800;color:var(--hitam);min-height:52px;cursor:pointer;box-shadow:3px 3px 0 var(--hitam)}
 .tabs button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--hitam)}
 .tabs button.aktif{background:var(--kuning)}
-section{background:#fff;border:2px solid var(--hitam);border-radius:16px;box-shadow:5px 5px 0 var(--hitam);padding:16px}
+section{background:#fff;border:2px solid var(--hitam);border-radius:16px;box-shadow:4px 4px 0 var(--hitam);padding:16px}
 .drop{display:flex;flex-direction:column;align-items:center;gap:4px;border:2.5px dashed var(--hitam);border-radius:14px;padding:28px 12px;cursor:pointer;text-align:center;background:#eef5ff}
 .drop span{font-weight:900;color:var(--biru);font-size:18px}
 .drop small{color:var(--muted);font-weight:600}
@@ -31,3 +31,5 @@ footer{text-align:center;color:var(--muted);font-size:14px;font-weight:600;paddi
 footer a{color:var(--biru);font-weight:800}
 button:focus-visible,a:focus-visible,.drop:focus-within{outline:3px solid var(--biru);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+main{max-width:520px}section{border-radius:18px}.aman{font-size:13.5px}.tabs{gap:8px}.drop{padding:34px 12px;background:#f5f9ff}header h1{font-size:32px}
