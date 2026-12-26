@@ -9,24 +9,32 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-baru-192.png" type="image/png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0">
-<link rel="stylesheet" href="styles.css?v=22">
+<link rel="stylesheet" href="styles.css?v=23">
 </head>
 <body>
 <header>
-  <img src="logo-baru.png?v=22" alt="" width="64" height="49">
+  <img src="logo-baru.png?v=23" alt="" width="64" height="49">
   <div><h1>kecil<span>foto</span></h1><p>Alat foto gratis, semua di HP</p></div>
 </header>
 <main>
   <p class="aman">Foto kamu diproses di HP ini saja. Tidak diupload ke mana pun.</p>
   <div id="beranda">
     <h2 class="salam">Mau ngapain hari ini?</h2>
+    <h3 class="kategori">Foto</h3>
     <div class="grid">
       <button class="kartu" data-buka="kompres"><span class="ikon biru"><span class="material-symbols-rounded">compress</span></span><b>Kompres</b><small>Kecilkan ukuran foto</small></button>
       <button class="kartu" data-buka="pasfoto"><span class="ikon merah"><span class="material-symbols-rounded">badge</span></span><b>Pas Foto</b><small>2×3, 3×4, 4×6 latar rapi</small></button>
       <button class="kartu" data-buka="bg"><span class="ikon ungu"><span class="material-symbols-rounded">auto_fix_high</span></span><b>Hapus Background</b><small>Hasil PNG transparan</small></button>
-      <button class="kartu" data-buka="format"><span class="ikon hijau"><span class="material-symbols-rounded">swap_horiz</span></span><b>Ubah Format</b><small>JPG, PNG, WebP</small></button>
-      <button class="kartu" data-buka="pdf"><span class="ikon oranye"><span class="material-symbols-rounded">picture_as_pdf</span></span><b>Foto jadi PDF</b><small>Buat lamaran & dokumen</small></button>
       <button class="kartu" data-buka="potong"><span class="ikon pink"><span class="material-symbols-rounded">crop_rotate</span></span><b>Putar & Potong</b><small>Rapikan foto miring</small></button>
+      <button class="kartu" data-buka="format"><span class="ikon hijau"><span class="material-symbols-rounded">swap_horiz</span></span><b>Ubah Format</b><small>JPG, PNG, WebP</small></button>
+    </div>
+    <h3 class="kategori">Dokumen</h3>
+    <div class="grid">
+      <button class="kartu" data-buka="pdf"><span class="ikon oranye"><span class="material-symbols-rounded">picture_as_pdf</span></span><b>Foto jadi PDF</b><small>Buat lamaran & dokumen</small></button>
+      <button class="kartu" data-buka="gabung"><span class="ikon biru"><span class="material-symbols-rounded">merge</span></span><b>Gabung PDF</b><small>CV, ijazah, KTP jadi satu</small></button>
+      <button class="kartu" data-buka="kecilpdf"><span class="ikon merah"><span class="material-symbols-rounded">compress</span></span><b>Perkecil PDF</b><small>Biar lolos batas upload</small></button>
+      <button class="kartu" data-buka="ocr"><span class="ikon ungu"><span class="material-symbols-rounded">document_scanner</span></span><b>Foto jadi Teks</b><small>OCR dokumen & struk</small></button>
+      <button class="kartu" data-buka="ttd"><span class="ikon hijau"><span class="material-symbols-rounded">draw</span></span><b>Tanda Tangan</b><small>Gambar & unduh PNG</small></button>
     </div>
   </div>
 
@@ -96,8 +104,34 @@
     </div>
     <button id="btnPotong" class="utama" disabled>Unduh hasil</button>
   </section>
+<section id="tab-gabung" hidden><button class="kembali" data-kembali><span class="material-symbols-rounded">arrow_back</span> Gabung PDF</button>
+    <label class="drop"><input type="file" id="fileGabung" accept="application/pdf" multiple hidden><span>Pilih file PDF</span><small>Bisa banyak, urutan sesuai pilihan</small></label>
+    <p id="infoGabung" class="info"></p>
+    <button id="btnGabung" class="utama" disabled>Gabung jadi satu PDF</button>
+    <a id="unduhGabung" class="unduh" hidden download="gabungan.pdf">Unduh PDF gabungan</a>
+  </section>
+  <section id="tab-kecilpdf" hidden><button class="kembali" data-kembali><span class="material-symbols-rounded">arrow_back</span> Perkecil PDF</button>
+    <label class="drop"><input type="file" id="fileKecilPdf" accept="application/pdf" hidden><span>Pilih file PDF</span><small>PDF hasil scan yang kegedean</small></label>
+    <p id="infoKecilPdf" class="info"></p>
+    <button id="btnKecilPdf" class="utama" disabled>Perkecil PDF</button>
+    <a id="unduhKecilPdf" class="unduh" hidden download="kecil.pdf">Unduh PDF kecil</a>
+  </section>
+  <section id="tab-ocr" hidden><button class="kembali" data-kembali><span class="material-symbols-rounded">arrow_back</span> Foto jadi Teks</button>
+    <label class="drop"><input type="file" id="fileOcr" accept="image/*" hidden><span>Pilih foto dokumen</span><small>Teks dibaca di HP, bahasa Indonesia & Inggris</small></label>
+    <img id="prevOcr" class="prev" hidden alt="Pratinjau dokumen">
+    <button id="btnOcr" class="utama" disabled>Baca teks</button>
+    <p id="infoOcr" class="info"></p>
+    <textarea id="hasilOcr" rows="8" hidden placeholder="Hasil teks muncul di sini" style="width:100%;border:1px solid var(--line);border-radius:16px;padding:14px;font:inherit"></textarea>
+    <button id="btnSalinOcr" class="utama" hidden style="margin-top:10px">Salin teks</button>
+  </section>
+  <section id="tab-ttd" hidden><button class="kembali" data-kembali><span class="material-symbols-rounded">arrow_back</span> Tanda Tangan</button>
+    <p class="info">Gambar tanda tanganmu di kotak ini pakai jari.</p>
+    <canvas id="canvasTtd" width="800" height="400" style="width:100%;border:1.8px dashed #b9cdf5;border-radius:18px;background:#fff;touch-action:none"></canvas>
+    <div class="chips"><button id="btnHapusTtd">Hapus</button></div>
+    <button id="btnTtd" class="utama">Unduh PNG transparan</button>
+  </section>
 </main>
 <footer>Made with ☕ by <a href="https://linktr.ee/ryaagoods" target="_blank" rel="noopener">RyaaGoods</a><br><small>© 2026 kecilfoto</small></footer>
-<script src="app.js?v=22"></script>
+<script src="app.js?v=23"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const kb=n=>n>=1048576?(n/1048576).toFixed(2)+" MB":Math.round(n/1024)+" KB";
-const SEMUA=["kompres","pasfoto","format","bg","pdf","potong"];
+const SEMUA=["kompres","pasfoto","format","bg","pdf","potong","gabung","kecilpdf","ocr","ttd"];
 $$("[data-buka]").forEach(b=>b.onclick=()=>{$("#beranda").hidden=true;SEMUA.forEach(t=>$("#tab-"+t).hidden=t!==b.dataset.buka);window.scrollTo({top:0,behavior:"smooth"})});
 $$("[data-kembali]").forEach(b=>b.onclick=()=>{SEMUA.forEach(t=>$("#tab-"+t).hidden=true);$("#beranda").hidden=false;window.scrollTo({top:0,behavior:"smooth"})});
 function chips(id){const el=$(id);el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;[...el.children].forEach(x=>x.classList.toggle("aktif",x===b))});return()=>el.querySelector(".aktif")}
@@ -150,3 +150,74 @@ $("#zoomPotong").oninput=e=>{zoomP=e.target.value/100;gambarPotong()};
 $("#btnZoomIn").onclick=()=>{const z=$("#zoomPotong");z.value=Math.min(300,+z.value+25);zoomP=z.value/100;gambarPotong()};
 $("#btnZoomOut").onclick=()=>{const z=$("#zoomPotong");z.value=Math.max(50,+z.value-25);zoomP=z.value/100;gambarPotong()};
 $("#btnPotong").onclick=async()=>{const blob=await canvasBlob($("#canvasPotong"),"image/jpeg",.92);const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="kecilfoto-potong.jpg";a.click()};
+
+function muatScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.append(s)})}
+
+/* Gabung PDF */
+let daftarGabung=[];
+$("#fileGabung").onchange=e=>{daftarGabung=[...e.target.files];$("#infoGabung").textContent=daftarGabung.length?daftarGabung.length+" PDF dipilih":"";$("#btnGabung").disabled=daftarGabung.length<2;$("#unduhGabung").hidden=true};
+$("#btnGabung").onclick=async()=>{
+ const btn=$("#btnGabung");btn.disabled=true;btn.textContent="Menggabungkan...";
+ try{
+  if(!window.PDFLib)await muatScript("https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js");
+  const out=await PDFLib.PDFDocument.create();
+  for(const f of daftarGabung){
+   const src=await PDFLib.PDFDocument.load(await f.arrayBuffer());
+   (await out.copyPages(src,src.getPageIndices())).forEach(p=>out.addPage(p));
+  }
+  const a=$("#unduhGabung");a.href=URL.createObjectURL(new Blob([await out.save()],{type:"application/pdf"}));a.hidden=false;a.click();
+  $("#infoGabung").textContent="Berhasil, "+daftarGabung.length+" PDF sudah jadi satu.";
+ }catch(e){$("#infoGabung").textContent="Gagal menggabungkan, cek file PDF-nya ya."}
+ btn.disabled=false;btn.textContent="Gabung jadi satu PDF";
+};
+
+/* Perkecil PDF */
+let fileKecil=null;
+$("#fileKecilPdf").onchange=e=>{fileKecil=e.target.files[0];if(!fileKecil)return;$("#infoKecilPdf").textContent=fileKecil.name+" · "+kb(fileKecil.size);$("#btnKecilPdf").disabled=false;$("#unduhKecilPdf").hidden=true};
+$("#btnKecilPdf").onclick=async()=>{
+ const btn=$("#btnKecilPdf");btn.disabled=true;btn.textContent="Memperkecil...";
+ try{
+  if(!window.pdfjsLib){await muatScript("https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js");pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"}
+  if(!window.jspdf)await muatScript("https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js");
+  const doc=await pdfjsLib.getDocument({data:await fileKecil.arrayBuffer()}).promise;
+  const {jsPDF}=window.jspdf,out=new jsPDF({unit:"mm",format:"a4"});
+  for(let i=1;i<=doc.numPages;i++){
+   btn.textContent="Memperkecil halaman "+i+"/"+doc.numPages+"...";
+   const page=await doc.getPage(i),vp=page.getViewport({scale:1.6});
+   const c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;
+   await page.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;
+   if(i>1)out.addPage();
+   out.addImage(c.toDataURL("image/jpeg",.72),"JPEG",0,0,210,297);
+  }
+  const blob=out.output("blob"),a=$("#unduhKecilPdf");
+  a.href=URL.createObjectURL(blob);a.hidden=false;a.click();
+  $("#infoKecilPdf").textContent="Berhasil, "+kb(fileKecil.size)+" jadi "+kb(blob.size)+".";
+ }catch(e){$("#infoKecilPdf").textContent="Gagal memperkecil, coba PDF lain ya."}
+ btn.disabled=false;btn.textContent="Perkecil PDF";
+};
+
+/* OCR foto jadi teks */
+let fileOcr=null;
+$("#fileOcr").onchange=e=>{fileOcr=e.target.files[0];if(!fileOcr)return;const p=$("#prevOcr");p.src=URL.createObjectURL(fileOcr);p.hidden=false;$("#btnOcr").disabled=false};
+$("#btnOcr").onclick=async()=>{
+ const btn=$("#btnOcr");btn.disabled=true;btn.textContent="Membaca teks...";
+ try{
+  if(!window.Tesseract)await muatScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
+  const {data}=await Tesseract.recognize(fileOcr,"ind+eng",{logger:m=>{if(m.status==="recognizing text")btn.textContent="Membaca teks "+Math.round(m.progress*100)+"%"}});
+  const t=$("#hasilOcr");t.value=data.text.trim();t.hidden=false;$("#btnSalinOcr").hidden=false;
+  $("#infoOcr").textContent=t.value?"Berhasil, teks sudah dibaca.":"Tidak ada teks terbaca, coba foto lebih jelas.";
+ }catch(e){$("#infoOcr").textContent="Gagal membaca, cek koneksi lalu coba lagi."}
+ btn.disabled=false;btn.textContent="Baca teks";
+};
+$("#btnSalinOcr").onclick=async()=>{await navigator.clipboard.writeText($("#hasilOcr").value);$("#btnSalinOcr").textContent="Tersalin";setTimeout(()=>$("#btnSalinOcr").textContent="Salin teks",1500)};
+
+/* Tanda tangan */
+const cvT=$("#canvasTtd"),xT=cvT.getContext("2d");
+xT.lineWidth=5;xT.lineCap="round";xT.lineJoin="round";xT.strokeStyle="#172033";
+let gambarTtd=false;
+function posTtd(e){const r=cvT.getBoundingClientRect();return{x:(e.clientX-r.left)*cvT.width/r.width,y:(e.clientY-r.top)*cvT.height/r.height}}
+cvT.addEventListener("pointerdown",e=>{gambarTtd=true;const p=posTtd(e);xT.beginPath();xT.moveTo(p.x,p.y);cvT.setPointerCapture(e.pointerId)});
+cvT.addEventListener("pointermove",e=>{if(!gambarTtd)return;const p=posTtd(e);xT.lineTo(p.x,p.y);xT.stroke()});
+cvT.addEventListener("pointerup",()=>gambarTtd=false);
+$("#btnHapusTtd").onclick=()=>xT.clearRect(0,0,cvT.width,cvT.height);
+$("#btnTtd").onclick=async()=>{const blob=await canvasBlob(cvT,"image/png");const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="tanda-tangan.png";a.click()};

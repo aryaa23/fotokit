@@ -26,6 +26,9 @@ KecilFoto adalah tools foto sederhana berbahasa Indonesia untuk kebutuhan sehari
 - **Pas foto** — ukuran 2×3, 3×4, 4×6, latar merah atau biru, posisi wajah bisa digeser
 - **Ubah format** — JPG, PNG, dan WebP
 - **Hapus background** — otomatis dengan model AI ringan yang berjalan di HP, hasil PNG transparan
+- **Foto jadi PDF, gabung PDF, perkecil PDF** — paket dokumen lamaran kerja
+- **Foto jadi teks (OCR)** — baca teks dokumen bahasa Indonesia dan Inggris di HP
+- **Tanda tangan** — gambar tanda tangan dan unduh PNG transparan
 
 ## Privasi: lokal, tidak menyimpan data
 
@@ -48,6 +51,8 @@ Kode KecilFoto ditulis sendiri, dengan ide dan library open source dari:
 - [Pic Smaller](https://github.com/joye61/pic-smaller) (MIT) — inspirasi kompres banyak foto sekaligus dan dukungan HEIC
 - [IMG.LY background-removal](https://github.com/imgly/background-removal-js) — model AI hapus background yang berjalan di browser
 - [heic2any](https://github.com/alexcorvi/heic2any) (MIT) — konversi foto HEIC iPhone di browser
+- [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache-2.0) — OCR teks dari foto di browser
+- [pdf-lib](https://github.com/Hopding/pdf-lib) (MIT) dan [PDF.js](https://github.com/mozilla/pdf.js) (Apache-2.0) — gabung dan perkecil PDF
 
 ## Teknologi
 
