@@ -1,15 +1,16 @@
 <div align="center">
 
-<img src="icon-192.png" width="120" alt="Logo KecilFoto">
+<img src="logo-mark2.png" width="180" alt="Logo KecilFoto">
 
 # KecilFoto
 
-**Kompres & pas foto gratis buat orang awam.**
+**Kompres & pas foto, gratis.**
 
-Foto diproses di HP pengguna. Tidak diupload ke mana pun.
+Tools foto gratis buat orang awam. Semua proses di HP kamu, foto tidak diupload ke mana pun.
 
-[![Live](https://img.shields.io/badge/live-aryaa23.github.io%2Fkecilfoto-0f766e?style=flat-square)](https://aryaa23.github.io/kecilfoto/)
-[![PWA](https://img.shields.io/badge/PWA-installable-334155?style=flat-square)](#)
+[![Live](https://img.shields.io/badge/live-aryaa23.github.io%2Fkecilfoto-3478F6?style=flat-square)](https://aryaa23.github.io/kecilfoto/)
+[![PWA](https://img.shields.io/badge/PWA-installable-FFE28A?style=flat-square)](#)
+[![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 
 </div>
 
@@ -17,14 +18,28 @@ Foto diproses di HP pengguna. Tidak diupload ke mana pun.
 
 ## Tentang
 
-KecilFoto adalah tools foto sederhana berbahasa Indonesia untuk kebutuhan sehari-hari: mengecilkan foto untuk upload lamaran, KTP, atau ijazah, membuat pas foto, dan mengubah format gambar. Tanpa daftar akun, tanpa iklan, tanpa upload — semua proses berjalan di browser HP pengguna.
+KecilFoto adalah tools foto sederhana berbahasa Indonesia untuk kebutuhan sehari-hari: mengecilkan foto untuk upload lamaran, KTP, atau ijazah, membuat pas foto, mengubah format gambar, dan menghapus background. Tanpa daftar akun, tanpa iklan, tanpa upload.
 
-## Alat
+## Fitur
 
-- **Kompres foto** — bisa banyak sekaligus termasuk HEIC dari iPhone, target 100 KB, 200 KB, 500 KB, atau 1 MB, otomatis menyesuaikan kualitas dan ukuran
+- **Kompres foto** — bisa banyak sekaligus termasuk HEIC dari iPhone, target 100 KB, 200 KB, 500 KB, atau 1 MB, hasil tampil ukuran sebelum-sesudah dan persen hemat
 - **Pas foto** — ukuran 2×3, 3×4, 4×6, latar merah atau biru, posisi wajah bisa digeser
 - **Ubah format** — JPG, PNG, dan WebP
-- **Hapus background** — otomatis dengan model AI yang berjalan di HP, hasil PNG transparan
+- **Hapus background** — otomatis dengan model AI ringan yang berjalan di HP, hasil PNG transparan
+
+## Privasi: lokal, tidak menyimpan data
+
+Semua pemrosesan berjalan **lokal di browser perangkat pengguna**:
+
+- Foto **tidak pernah diupload** ke server mana pun
+- **Tidak ada database** dan tidak ada penyimpanan data pengguna
+- Tidak ada akun, tidak ada pelacakan, tidak ada analitik
+- Model AI hapus background diunduh sekali lalu berjalan di perangkat; foto tetap di perangkat
+- Satu-satunya yang tersimpan di browser adalah cache aplikasi PWA agar bisa dibuka lagi dengan cepat
+
+## Open source
+
+KecilFoto adalah proyek **open source berlisensi MIT**. Kode bebas dipelajari, dipakai, diubah, dan dibagikan dengan mencantumkan lisensi aslinya. Lihat file [LICENSE](LICENSE).
 
 ## Kredit & Inspirasi
 
@@ -36,14 +51,10 @@ Kode KecilFoto ditulis sendiri, dengan ide dan library open source dari:
 
 ## Teknologi
 
-HTML, CSS, dan JavaScript polos tanpa framework dan tanpa API. PWA yang bisa diinstall di Android dan iPhone, dihosting gratis di GitHub Pages.
-
-## Privasi
-
-Foto tidak pernah meninggalkan perangkat pengguna. Tidak ada server, database, atau pelacakan.
+HTML, CSS, dan JavaScript polos tanpa framework dan tanpa backend. PWA yang bisa diinstall di Android dan iPhone, dihosting gratis di GitHub Pages.
 
 ---
 
 <div align="center">
-<sub>Dibangun oleh Arya (RyaaGoods), dari HP, untuk orang awam.</sub>
+<sub>Made with ☕ by <a href="https://linktr.ee/ryaagoods">RyaaGoods</a> · © 2026 kecilfoto</sub>
 </div>
