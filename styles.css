@@ -141,3 +141,12 @@ html,body{overflow-x:hidden}
 .cepat button{min-height:92px;border:1px solid var(--line);background:#fff;border-radius:20px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 4px;color:#132A27}
 .cepat b{font-size:13px;line-height:1.2}
 .kartu,.stripbawah button{min-height:48px}
+
+/* Bottom nav modern v32 */
+.stripbawah{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));border-radius:28px;border:1px solid rgba(15,118,110,.14);background:rgba(255,255,255,.88);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 18px 42px rgba(19,42,39,.18),inset 0 1px 0 rgba(255,255,255,.9);padding:7px;gap:6px}
+.stripbawah button{border-radius:21px;padding:8px 0 7px;transition:background .25s,color .25s,transform .15s}
+.stripbawah button:active{transform:scale(.94)}
+.stripbawah button.aktif{background:#0F766E;color:#fff;box-shadow:0 8px 20px rgba(15,118,110,.35)}
+.stripbawah .material-symbols-rounded{font-size:24px}
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+@media(min-width:900px){body{padding-bottom:0}}
