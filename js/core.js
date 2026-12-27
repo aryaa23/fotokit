@@ -12,3 +12,17 @@ function gambar(img,w,h,bg){const c=document.createElement("canvas");c.width=w;c
 
 function muatScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.append(s)})}
 
+
+/* Rapikan mask: alpha lemah dibuang, alpha kuat dipadatkan, hilangkan bintik bocor */
+async function bersihkanAlpha(blob){
+ const img=await muat(blob),c=document.createElement("canvas");
+ c.width=img.naturalWidth;c.height=img.naturalHeight;
+ const x=c.getContext("2d");x.drawImage(img,0,0);
+ const d=x.getImageData(0,0,c.width,c.height),p=d.data;
+ for(let i=3;i<p.length;i+=4){
+  const a=p[i];
+  p[i]=a<110?0:a>190?255:Math.round((a-110)/80*255);
+ }
+ x.putImageData(d,0,0);
+ return canvasBlob(c,"image/png");
+}
