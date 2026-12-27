@@ -1,9 +1,20 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const kb=n=>n>=1048576?(n/1048576).toFixed(2)+" MB":Math.round(n/1024)+" KB";
 const SEMUA=["kompres","pasfoto","format","bg","pdf","potong","gabung","kecilpdf","ocr","ttd"];
-function buka(alat){$("#beranda").hidden=true;SEMUA.forEach(t=>$("#tab-"+t).hidden=t!==alat);window.scrollTo({top:0,behavior:"smooth"})}
-$$("[data-buka]").forEach(b=>b.onclick=()=>{$("#beranda").hidden=true;SEMUA.forEach(t=>$("#tab-"+t).hidden=t!==b.dataset.buka);window.scrollTo({top:0,behavior:"smooth"})});
-$$("[data-kembali]").forEach(b=>b.onclick=()=>{SEMUA.forEach(t=>$("#tab-"+t).hidden=true);$("#beranda").hidden=false;window.scrollTo({top:0,behavior:"smooth"})});
+function tampilView(nama){
+ $("#beranda").hidden=nama!=="beranda";
+ const vf=$("#view-foto"),vd=$("#view-dokumen");
+ if(vf)vf.hidden=nama!=="foto"; if(vd)vd.hidden=nama!=="dokumen";
+ SEMUA.forEach(t=>$("#tab-"+t).hidden=true);
+ $$("[data-strip]").forEach(b=>b.classList.toggle("aktif",b.dataset.strip===nama));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function buka(alat){$("#beranda").hidden=true;
+ const vf=$("#view-foto"),vd=$("#view-dokumen"); if(vf)vf.hidden=true; if(vd)vd.hidden=true;
+ SEMUA.forEach(t=>$("#tab-"+t).hidden=t!==alat);window.scrollTo({top:0,behavior:"smooth"})}
+$$("[data-buka]").forEach(b=>b.onclick=()=>buka(b.dataset.buka));
+$$("[data-kembali]").forEach(b=>b.onclick=()=>tampilView("beranda"));
+$$("[data-strip]").forEach(b=>b.onclick=()=>tampilView(b.dataset.strip));
 function chips(id){const el=$(id);el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;[...el.children].forEach(x=>x.classList.toggle("aktif",x===b))});return()=>el.querySelector(".aktif")}
 const target=chips("#targetChips"), ukuran=chips("#ukuranChips"), latar=chips("#latarChips"), fmt=chips("#formatChips");
 function muat(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>res(img);img.onerror=rej;img.src=URL.createObjectURL(file)})}

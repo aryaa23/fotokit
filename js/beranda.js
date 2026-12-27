@@ -5,16 +5,16 @@ const ALAT_FILE={
 };
 let fileBerandaPilihan=null;
 $("#fileBeranda").onchange=e=>{
- const f=e.target.files[0];if(!f)return;fileBerandaPilihan=f;
+ const files=[...e.target.files];const f=files[0];if(!f)return;fileBerandaPilihan=f;
  const jenis=f.type==="application/pdf"||f.name.toLowerCase().endsWith(".pdf")?"pdf":"foto";
- $("#namaFileBeranda").textContent=f.name+" · "+kb(f.size)+" — pilih alatnya:";
+ $("#namaFileBeranda").textContent=(files.length>1?files.length+" file dipilih":f.name+" · "+kb(f.size))+" — pilih alatnya:";
  const g=$("#cocokGrid");g.innerHTML="";
  ALAT_FILE[jenis].forEach(([alat,label,inputId])=>{
   const b=document.createElement("button");b.textContent=label;
   b.onclick=()=>{
    buka(alat);
    const input=document.getElementById(inputId);
-   if(input){const dt=new DataTransfer();dt.items.add(fileBerandaPilihan);input.files=dt.files;input.dispatchEvent(new Event("change"))}
+   if(input){const dt=new DataTransfer();files.forEach(x=>dt.items.add(x));input.files=dt.files;input.dispatchEvent(new Event("change"))}
   };
   g.append(b);
  });

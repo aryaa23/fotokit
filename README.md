@@ -25,7 +25,7 @@ FotoKit adalah tools foto sederhana berbahasa Indonesia untuk kebutuhan sehari-h
 - **Kompres foto** — bisa banyak sekaligus termasuk HEIC dari iPhone, target 100 KB, 200 KB, 500 KB, atau 1 MB, hasil tampil ukuran sebelum-sesudah dan persen hemat
 - **Pas foto** — ukuran 2×3, 3×4, 4×6, latar merah atau biru, posisi wajah bisa digeser
 - **Ubah format** — JPG, PNG, dan WebP
-- **Hapus background** — otomatis dengan model AI penuh yang berjalan di HP, hasil PNG transparan
+- **Hapus background** — otomatis dengan model AI yang berjalan di HP, hasil PNG transparan
 - **Foto jadi PDF, gabung PDF, perkecil PDF** — paket dokumen lamaran kerja
 - **Foto jadi teks (OCR)** — baca teks dokumen bahasa Indonesia dan Inggris di HP
 - **Tanda tangan** — gambar tanda tangan dan unduh PNG transparan
@@ -42,14 +42,14 @@ Semua pemrosesan berjalan **lokal di browser perangkat pengguna**:
 
 ## Open source
 
-FotoKit adalah proyek **open source berlisensi MIT**. Kode bebas dipelajari, dipakai, diubah, dan dibagikan dengan mencantumkan lisensi aslinya. Lihat file [LICENSE](LICENSE).
+Kode FotoKit sendiri berlisensi **MIT**; library pihak ketiga mengikuti lisensinya masing-masing, termasuk IMG.LY background-removal yang berlisensi **AGPL**. Kode bebas dipelajari, dipakai, diubah, dan dibagikan dengan mencantumkan lisensi aslinya. Lihat file [LICENSE](LICENSE).
 
 ## Kredit & Inspirasi
 
 Kode FotoKit ditulis sendiri, dengan ide dan library open source dari:
 
 - [Pic Smaller](https://github.com/joye61/pic-smaller) (MIT) — inspirasi kompres banyak foto sekaligus dan dukungan HEIC
-- [IMG.LY background-removal](https://github.com/imgly/background-removal-js) — model AI hapus background yang berjalan di browser
+- [IMG.LY background-removal](https://github.com/imgly/background-removal-js) (**AGPL**, bukan MIT) — model AI hapus background yang berjalan di browser
 - [heic2any](https://github.com/alexcorvi/heic2any) (MIT) — konversi foto HEIC iPhone di browser
 - [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache-2.0) — OCR teks dari foto di browser
 - [pdf-lib](https://github.com/Hopding/pdf-lib) (MIT) dan [PDF.js](https://github.com/mozilla/pdf.js) (Apache-2.0) — gabung dan perkecil PDF

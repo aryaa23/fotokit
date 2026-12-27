@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FotoKit — Kompres & Pas Foto Gratis</title>
+<title>FotoKit — Alat Foto & Dokumen Gratis</title>
 <meta name="description" content="Tools foto gratis buat orang awam: kompres foto, pas foto 3x4/4x6, ubah format. Semua proses di HP, foto tidak diupload.">
 <meta name="theme-color" content="#0F766E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-baru-192.png" type="image/png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0">
-<link rel="stylesheet" href="styles.css?v=38">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=block">
+<link rel="stylesheet" href="styles.css?v=40">
 </head>
 <body>
 <aside class="sidebar">
@@ -27,7 +27,7 @@
   <button data-buka="ttd"><span class="material-symbols-rounded">draw</span> Tanda Tangan</button>
 </aside>
 <header>
-  <img src="logo-baru.png?v=38" alt="" width="64" height="49">
+  <img src="logo-baru.png?v=40" alt="" width="64" height="49">
   <div><h1>foto<span>kit</span></h1><p>Diproses di HP kamu, tidak diupload</p></div>
 </header>
 <main>
@@ -36,7 +36,7 @@
       <h2>Mau beresin file?</h2>
       <p>Pilih file-nya, nanti ditunjukkan alat yang cocok.</p>
       <label class="pilihfile"><span class="material-symbols-rounded">upload_file</span> Pilih foto atau PDF
-        <input type="file" id="fileBeranda" accept="image/*,.heic,.heif,application/pdf" hidden>
+        <input type="file" id="fileBeranda" accept="image/*,.heic,.heif,application/pdf" multiple hidden>
       </label>
       <div id="alatCocok" hidden>
         <p id="namaFileBeranda" class="info"></p>
@@ -72,8 +72,10 @@
       <button data-buka="bg"><span class="ikon ungu"><span class="material-symbols-rounded">auto_fix_high</span></span><b>Hapus BG</b></button>
       <button data-buka="gabung"><span class="ikon oranye"><span class="material-symbols-rounded">merge</span></span><b>Gabung PDF</b></button>
     </div>
+  </div>
 
-    <h3 class="kategori">Foto</h3>
+  <div id="view-foto" hidden>
+    <h2 class="judulview">Alat foto</h2>
     <div class="grid">
       <button class="kartu" data-buka="kompres"><span class="ikon biru"><span class="material-symbols-rounded">compress</span></span><b>Kompres</b><small>Kecilkan ukuran foto</small></button>
       <button class="kartu" data-buka="pasfoto"><span class="ikon merah"><span class="material-symbols-rounded">badge</span></span><b>Pas Foto</b><small>2×3, 3×4, 4×6 latar rapi</small></button>
@@ -81,7 +83,9 @@
       <button class="kartu" data-buka="potong"><span class="ikon pink"><span class="material-symbols-rounded">crop_rotate</span></span><b>Putar & Potong</b><small>Rapikan foto miring</small></button>
       <button class="kartu" data-buka="format"><span class="ikon hijau"><span class="material-symbols-rounded">swap_horiz</span></span><b>Ubah Format</b><small>JPG, PNG, WebP</small></button>
     </div>
-    <h3 class="kategori">Dokumen</h3>
+  </div>
+  <div id="view-dokumen" hidden>
+    <h2 class="judulview">Alat dokumen</h2>
     <div class="grid">
       <button class="kartu" data-buka="pdf"><span class="ikon oranye"><span class="material-symbols-rounded">picture_as_pdf</span></span><b>Foto jadi PDF</b><small>Buat lamaran & dokumen</small></button>
       <button class="kartu" data-buka="gabung"><span class="ikon biru"><span class="material-symbols-rounded">merge</span></span><b>Gabung PDF</b><small>CV, ijazah, KTP jadi satu</small></button>
@@ -101,11 +105,11 @@
     </div>
     <button id="btnKompres" class="utama" disabled>Kecilkan foto</button>
     <p id="hasilKompres" class="info"></p><div id="daftarHasil"></div><button id="btnSemua" class="utama" hidden>Unduh semua foto</button>
-    <a id="unduhKompres" class="unduh" hidden download="kecilfoto.jpg">Unduh hasil</a>
+    <a id="unduhKompres" class="unduh" hidden download="fotokit.jpg">Unduh hasil</a>
   </section>
 
   <section id="tab-pasfoto" hidden><button class="kembali" data-kembali><span class="material-symbols-rounded">arrow_back</span> Pas Foto</button>
-    <label class="drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><input type="file" id="filePas" accept="image/*" hidden><span>Pilih foto wajah</span><small>Foto tegak, wajah di tengah. Background langsung dihapus otomatis.</small></label>
+    <label class="drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><input type="file" id="filePas" accept="image/*,.heic,.heif" hidden><span>Pilih foto wajah</span><small>Foto tegak, wajah di tengah. Background langsung dihapus otomatis.</small></label>
     <p id="infoPas" class="info"></p><div class="barai" id="barPas" hidden><i></i></div>
     <div class="chips" id="ukuranChips">
       <button data-w="236" data-h="354">2×3</button>
@@ -120,13 +124,12 @@
     <canvas id="canvasPas" class="prev" hidden></canvas>
     <div class="chips"><button id="zoomOutPas">− Zoom</button><button id="zoomInPas">+ Zoom</button><button id="modeHapusPas">Hapus objek</button></div>
     <p class="info">Cubit dua jari buat zoom, geser buat atur posisi. Mode Hapus objek: gosok bagian yang mau dibuang.</p>
-    <p class="info">Geser foto untuk atur posisi wajah.</p>
-    <button id="btnPas" class="utama" disabled>Buat pas foto</button>
+        <button id="btnPas" class="utama" disabled>Buat pas foto</button>
     <a id="unduhPas" class="unduh" hidden download="pasfoto.jpg">Unduh pas foto</a>
   </section>
 
   <section id="tab-format" hidden><button class="kembali" data-kembali><span class="material-symbols-rounded">arrow_back</span> Ubah Format</button>
-    <label class="drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><input type="file" id="fileFormat" accept="image/*" hidden><span>Pilih foto</span><small>Ubah ke JPG, PNG, atau WebP</small></label>
+    <label class="drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><input type="file" id="fileFormat" accept="image/*,.heic,.heif" hidden><span>Pilih foto</span><small>Ubah ke JPG, PNG, atau WebP</small></label>
     <img id="prevFormat" class="prev" hidden alt="Pratinjau foto">
     <div class="chips" id="formatChips">
       <button data-fmt="image/jpeg" data-ext="jpg" class="aktif">JPG</button>
@@ -137,21 +140,21 @@
     <a id="unduhFormat" class="unduh" hidden>Unduh hasil</a>
   </section>
   <section id="tab-bg" hidden><button class="kembali" data-kembali><span class="material-symbols-rounded">arrow_back</span> Hapus Background</button>
-    <label class="drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><input type="file" id="fileBg" accept="image/*" hidden><span>Pilih foto</span><small>Background dihapus otomatis, hasil PNG transparan</small></label>
+    <label class="drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><input type="file" id="fileBg" accept="image/*,.heic,.heif" hidden><span>Pilih foto</span><small>Background dihapus otomatis, hasil PNG transparan</small></label>
     <img id="prevBg" class="prev" hidden alt="Pratinjau foto">
-    <div class="barai" id="barBg" hidden><i></i></div><p id="infoBg" class="info">Pertama kali pakai, aplikasi mengunduh model AI sekitar 40 MB, sekali saja. Foto tetap diproses di HP ini.</p>
+    <div class="barai" id="barBg" hidden><i></i></div><p id="infoBg" class="info">Pertama kali pakai, aplikasi mengunduh model AI sekitar 80 MB, sekali saja. Foto tetap diproses di HP ini.</p>
     <button id="btnBg" class="utama" disabled>Hapus background</button>
     <img id="hasilBg" class="prev kotak" hidden alt="Hasil tanpa background">
     <a id="unduhBg" class="unduh" hidden download="tanpa-background.png">Unduh PNG transparan</a>
   </section>
 <section id="tab-pdf" hidden><button class="kembali" data-kembali><span class="material-symbols-rounded">arrow_back</span> Foto jadi PDF</button>
-    <label class="drop"><input type="file" id="filePdf" accept="image/*" multiple hidden><span>Pilih foto</span><small>Bisa banyak, tiap foto jadi satu halaman A4</small></label>
-    <p id="infoPdf" class="info"></p>
+    <label class="drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><input type="file" id="filePdf" accept="image/*,.heic,.heif" multiple hidden><span>Pilih foto</span><small>Bisa banyak, tiap foto jadi satu halaman A4</small></label>
+    <p id="infoPdf" class="info"></p><ol id="listPdf" class="daftarfile"></ol>
     <button id="btnPdf" class="utama" disabled>Buat PDF</button>
-    <a id="unduhPdf" class="unduh" hidden download="kecilfoto.pdf">Unduh PDF</a>
+    <a id="unduhPdf" class="unduh" hidden download="fotokit.pdf">Unduh PDF</a>
   </section>
   <section id="tab-potong" hidden><button class="kembali" data-kembali><span class="material-symbols-rounded">arrow_back</span> Putar & Potong</button>
-    <label class="drop"><input type="file" id="filePotong" accept="image/*" hidden><span>Pilih foto</span><small>Cubit buat zoom, geser buat atur objek</small></label>
+    <label class="drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><input type="file" id="filePotong" accept="image/*,.heic,.heif" hidden><span>Pilih foto</span><small>Cubit buat zoom, geser buat atur objek</small></label>
     <canvas id="canvasPotong" class="prev" hidden></canvas>
     <div class="zoom"><button id="btnZoomOut" aria-label="Zoom out">−</button><input type="range" id="zoomPotong" min="50" max="300" value="100"><button id="btnZoomIn" aria-label="Zoom in">+</button></div>
     <div class="chips">
@@ -161,49 +164,49 @@
     <button id="btnPotong" class="utama" disabled>Unduh hasil</button>
   </section>
 <section id="tab-gabung" hidden><button class="kembali" data-kembali><span class="material-symbols-rounded">arrow_back</span> Gabung PDF</button>
-    <label class="drop"><input type="file" id="fileGabung" accept="application/pdf" multiple hidden><span>Pilih file PDF</span><small>Bisa banyak, urutan sesuai pilihan</small></label>
-    <p id="infoGabung" class="info"></p>
+    <label class="drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><input type="file" id="fileGabung" accept="application/pdf" multiple hidden><span>Pilih file PDF</span><small>Bisa banyak, urutan sesuai pilihan</small></label>
+    <p id="infoGabung" class="info"></p><ol id="listGabung" class="daftarfile"></ol>
     <button id="btnGabung" class="utama" disabled>Gabung jadi satu PDF</button>
     <a id="unduhGabung" class="unduh" hidden download="gabungan.pdf">Unduh PDF gabungan</a>
   </section>
   <section id="tab-kecilpdf" hidden><button class="kembali" data-kembali><span class="material-symbols-rounded">arrow_back</span> Perkecil PDF</button>
-    <label class="drop"><input type="file" id="fileKecilPdf" accept="application/pdf" hidden><span>Pilih file PDF</span><small>PDF hasil scan yang kegedean</small></label>
+    <label class="drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><input type="file" id="fileKecilPdf" accept="application/pdf" hidden><span>Pilih file PDF</span><small>PDF hasil scan yang kegedean</small></label>
     <p id="infoKecilPdf" class="info"></p>
     <button id="btnKecilPdf" class="utama" disabled>Perkecil PDF</button>
     <a id="unduhKecilPdf" class="unduh" hidden download="kecil.pdf">Unduh PDF kecil</a>
   </section>
   <section id="tab-ocr" hidden><button class="kembali" data-kembali><span class="material-symbols-rounded">arrow_back</span> Foto jadi Teks</button>
-    <label class="drop"><input type="file" id="fileOcr" accept="image/*" hidden><span>Pilih foto dokumen</span><small>Teks dibaca di HP, bahasa Indonesia & Inggris</small></label>
+    <label class="drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><input type="file" id="fileOcr" accept="image/*,.heic,.heif" hidden><span>Pilih foto dokumen</span><small>Teks dibaca di HP, bahasa Indonesia & Inggris</small></label>
     <img id="prevOcr" class="prev" hidden alt="Pratinjau dokumen">
     <button id="btnOcr" class="utama" disabled>Baca teks</button>
     <p id="infoOcr" class="info"></p>
-    <textarea id="hasilOcr" rows="8" hidden placeholder="Hasil teks muncul di sini" style="width:100%;border:1px solid var(--line);border-radius:16px;padding:14px;font:inherit"></textarea>
-    <button id="btnSalinOcr" class="utama" hidden style="margin-top:10px">Salin teks</button>
+    <textarea id="hasilOcr" rows="8" hidden placeholder="Hasil teks muncul di sini"></textarea>
+    <button id="btnSalinOcr" class="utama" hidden>Salin teks</button>
   </section>
   <section id="tab-ttd" hidden><button class="kembali" data-kembali><span class="material-symbols-rounded">arrow_back</span> Tanda Tangan</button>
-    <p class="info">Gambar tanda tanganmu di kotak ini pakai jari.</p>
-    <canvas id="canvasTtd" width="800" height="400" style="width:100%;border:1.8px dashed #b9cdf5;border-radius:18px;background:#fff;touch-action:none"></canvas>
+    <p class="info" id="infoTtd">Gambar tanda tanganmu di kotak ini pakai jari.</p>
+    <canvas id="canvasTtd" width="800" height="400"></canvas>
     <div class="chips"><button id="btnHapusTtd">Hapus</button></div>
     <button id="btnTtd" class="utama">Unduh PNG transparan</button>
   </section>
 </main>
 <nav class="stripbawah">
-  <button data-strip="atas"><span class="material-symbols-rounded">home</span>Beranda</button>
+  <button data-strip="beranda"><span class="material-symbols-rounded">home</span>Beranda</button>
   <button data-strip="foto"><span class="material-symbols-rounded">photo_library</span>Foto</button>
   <button data-strip="dokumen"><span class="material-symbols-rounded">folder</span>Dokumen</button>
 </nav>
 <footer>Made with ☕ by <a href="https://linktr.ee/ryaagoods" target="_blank" rel="noopener">RyaaGoods</a><br><small>© 2026 fotokit</small></footer>
-<script src="js/core.js?v=38"></script>
-<script src="js/kompres.js?v=38"></script>
-<script src="js/pasfoto.js?v=38"></script>
-<script src="js/format.js?v=38"></script>
-<script src="js/bg.js?v=38"></script>
-<script src="js/pdf.js?v=38"></script>
-<script src="js/potong.js?v=38"></script>
-<script src="js/gabung.js?v=38"></script>
-<script src="js/kecilpdf.js?v=38"></script>
-<script src="js/ocr.js?v=38"></script>
-<script src="js/ttd.js?v=38"></script>
-<script src="js/beranda.js?v=38"></script>
+<script src="js/core.js?v=40"></script>
+<script src="js/kompres.js?v=40"></script>
+<script src="js/pasfoto.js?v=40"></script>
+<script src="js/format.js?v=40"></script>
+<script src="js/bg.js?v=40"></script>
+<script src="js/pdf.js?v=40"></script>
+<script src="js/potong.js?v=40"></script>
+<script src="js/gabung.js?v=40"></script>
+<script src="js/kecilpdf.js?v=40"></script>
+<script src="js/ocr.js?v=40"></script>
+<script src="js/ttd.js?v=40"></script>
+<script src="js/beranda.js?v=40"></script>
 </body>
 </html>
