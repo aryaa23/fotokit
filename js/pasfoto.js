@@ -10,7 +10,7 @@ $("#filePas").onchange=async e=>{
  $("#infoPas").textContent="Menghapus background otomatis...";
  try{
   const {removeBackground}=await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm");
-  imgP=await muat(await removeBackground(f,{model:"isnet_quint8"}));
+  imgP=await muat(await removeBackground(f,{model:"isnet"}));
   $("#infoPas").textContent="Background sudah bersih. Geser foto buat atur posisi wajah, lalu buat pas foto.";
  }catch(err){$("#infoPas").textContent="Background belum bisa dihapus otomatis, foto asli tetap bisa dipakai."}
  gambarPas();$("#btnPas").disabled=false;

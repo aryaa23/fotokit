@@ -25,7 +25,7 @@ FotoKit adalah tools foto sederhana berbahasa Indonesia untuk kebutuhan sehari-h
 - **Kompres foto** — bisa banyak sekaligus termasuk HEIC dari iPhone, target 100 KB, 200 KB, 500 KB, atau 1 MB, hasil tampil ukuran sebelum-sesudah dan persen hemat
 - **Pas foto** — ukuran 2×3, 3×4, 4×6, latar merah atau biru, posisi wajah bisa digeser
 - **Ubah format** — JPG, PNG, dan WebP
-- **Hapus background** — otomatis dengan model AI ringan yang berjalan di HP, hasil PNG transparan
+- **Hapus background** — otomatis dengan model AI penuh yang berjalan di HP, hasil PNG transparan
 - **Foto jadi PDF, gabung PDF, perkecil PDF** — paket dokumen lamaran kerja
 - **Foto jadi teks (OCR)** — baca teks dokumen bahasa Indonesia dan Inggris di HP
 - **Tanda tangan** — gambar tanda tangan dan unduh PNG transparan

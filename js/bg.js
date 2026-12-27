@@ -5,7 +5,7 @@ $("#btnBg").onclick=async()=>{const btn=$("#btnBg"),info=$("#infoBg");btn.disabl
  try{info.textContent="Mengunduh model AI (sekali saja)...";
   const {removeBackground}=await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm");
   info.textContent="Menghapus background...";
-  const blob=await removeBackground(fileBg,{model:"isnet_quint8",progress:(k,cur,tot)=>{if(tot)info.textContent=`Mengunduh model ${Math.round(cur/tot*100)}%`}});
+  const blob=await removeBackground(fileBg,{model:"isnet",progress:(k,cur,tot)=>{if(tot)info.textContent=`Mengunduh model ${Math.round(cur/tot*100)}%`}});
   const url=URL.createObjectURL(blob),img=$("#hasilBg");img.src=url;img.hidden=false;
   const a=$("#unduhBg");a.href=url;a.hidden=false;info.textContent="Berhasil, background sudah transparan.";
  }catch(err){info.textContent="Gagal memproses. Cek koneksi lalu coba lagi, atau pakai foto yang lebih kecil."}
