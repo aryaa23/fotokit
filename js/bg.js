@@ -1,0 +1,20 @@
+/* Hapus background: model AI jalan di HP, diunduh sekali saat pertama dipakai */
+let fileBg=null;
+$("#fileBg").onchange=e=>{fileBg=e.target.files[0];if(!fileBg)return;const p=$("#prevBg");p.src=URL.createObjectURL(fileBg);p.hidden=false;$("#btnBg").disabled=false;$("#hasilBg").hidden=true;$("#unduhBg").hidden=true};
+$("#btnBg").onclick=async()=>{const btn=$("#btnBg"),info=$("#infoBg");btn.disabled=true;btn.textContent="Memproses...";
+ try{info.textContent="Mengunduh model AI (sekali saja)...";
+  const {removeBackground}=await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm");
+  info.textContent="Menghapus background...";
+  const blob=await removeBackground(fileBg,{model:"isnet_quint8",progress:(k,cur,tot)=>{if(tot)info.textContent=`Mengunduh model ${Math.round(cur/tot*100)}%`}});
+  const url=URL.createObjectURL(blob),img=$("#hasilBg");img.src=url;img.hidden=false;
+  const a=$("#unduhBg");a.href=url;a.hidden=false;info.textContent="Berhasil, background sudah transparan.";
+ }catch(err){info.textContent="Gagal memproses. Cek koneksi lalu coba lagi, atau pakai foto yang lebih kecil."}
+ btn.disabled=false;btn.textContent="Hapus background"};
+
+$("#btnSemua").onclick=()=>{[...$("#daftarHasil").querySelectorAll("a[download]")].forEach((a,i)=>setTimeout(()=>a.click(),i*400))};
+$$(".drop").forEach(d=>{
+ d.addEventListener("dragover",e=>{e.preventDefault();d.classList.add("sereting")});
+ d.addEventListener("dragleave",()=>d.classList.remove("sereting"));
+ d.addEventListener("drop",e=>{e.preventDefault();d.classList.remove("sereting");const input=d.querySelector("input[type=file]");if(input&&e.dataTransfer.files.length){input.files=e.dataTransfer.files;input.dispatchEvent(new Event("change"))}});
+});
+
