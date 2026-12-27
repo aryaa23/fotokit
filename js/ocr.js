@@ -1,6 +1,6 @@
 /* OCR foto jadi teks */
 let fileOcr=null;
-$("#fileOcr").onchange=e=>{fileOcr=e.target.files[0];if(!fileOcr)return;const p=$("#prevOcr");p.src=URL.createObjectURL(fileOcr);p.hidden=false;$("#btnOcr").disabled=false};
+$("#fileOcr").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{fileOcr=await siapkan(f)}catch(err){$("#infoOcr").textContent=GAGAL_FOTO;return}$("#hasilOcr").hidden=true;$("#btnSalinOcr").hidden=true;$("#infoOcr").textContent="";const p=$("#prevOcr");p.src=URL.createObjectURL(fileOcr);p.hidden=false;$("#btnOcr").disabled=false};
 $("#btnOcr").onclick=async()=>{
  const btn=$("#btnOcr");btn.disabled=true;btn.textContent="Membaca teks...";
  try{

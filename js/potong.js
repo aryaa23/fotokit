@@ -7,10 +7,11 @@ function gambarPotong(){
  if(kotak){const s=Math.min(sw,sh);sx+=(sw-s)/2;sy+=(sh-s)/2;sw=sh=s}
  const putar=sudut%180!==0;
  c.width=putar?sh:sw;c.height=putar?sw:sh;c.hidden=false;
+ x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);
  x.save();x.translate(c.width/2,c.height/2);x.rotate(sudut*Math.PI/180);x.scale(cermin?-1:1,1);
  x.drawImage(imgPotong,sx,sy,sw,sh,-sw/2,-sh/2,sw,sh);x.restore();
 }
-$("#filePotong").onchange=async e=>{const f=e.target.files[0];if(!f)return;imgPotong=await muat(f);sudut=0;cermin=false;kotak=false;zoomP=1;geserPX=geserPY=0;$("#zoomPotong").value=100;$("#btnPotong").disabled=false;gambarPotong()};
+$("#filePotong").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{imgPotong=await muat(f)}catch(err){pesan($("#tab-potong"),GAGAL_FOTO);return}pesan($("#tab-potong"),"");sudut=0;cermin=false;kotak=false;zoomP=1;geserPX=geserPY=0;$("#zoomPotong").value=100;$("#btnPotong").disabled=false;gambarPotong()};
 $("#btnPutarKiri").onclick=()=>{sudut=(sudut+270)%360;gambarPotong()};
 $("#btnPutarKanan").onclick=()=>{sudut=(sudut+90)%360;gambarPotong()};
 $("#btnBalik").onclick=()=>{cermin=!cermin;gambarPotong()};
@@ -19,7 +20,7 @@ $("#btnAsli").onclick=()=>{sudut=0;cermin=false;kotak=false;zoomP=1;geserPX=gese
 $("#zoomPotong").oninput=e=>{zoomP=e.target.value/100;gambarPotong()};
 $("#btnZoomIn").onclick=()=>{const z=$("#zoomPotong");z.value=Math.min(300,+z.value+25);zoomP=z.value/100;gambarPotong()};
 $("#btnZoomOut").onclick=()=>{const z=$("#zoomPotong");z.value=Math.max(50,+z.value-25);zoomP=z.value/100;gambarPotong()};
-$("#btnPotong").onclick=async()=>{const blob=await canvasBlob($("#canvasPotong"),"image/jpeg",.92);const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="kecilfoto-potong.jpg";a.click()};
+$("#btnPotong").onclick=async()=>{const blob=await canvasBlob($("#canvasPotong"),"image/jpeg",.92);const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="fotokit-potong.jpg";a.click()};
 
 /* Cubit zoom + geser pakai tangan di Putar & Potong */
 const cvP=$("#canvasPotong"),jari=new Map();let jarakAwal=0,zoomAwal=1,seretP=null;
@@ -34,16 +35,9 @@ cvP.addEventListener("pointermove",e=>{
   zoomP=Math.min(3,Math.max(.5,zoomAwal*j/jarakAwal));$("#zoomPotong").value=Math.round(zoomP*100);gambarPotong();
  }else if(seretP&&imgPotong){
   const r=cvP.getBoundingClientRect(),k=cvP.width/r.width;
-  geserPX-=(e.clientX-seretP.x)*k/zoomP;geserPY-=(e.clientY-seretP.y)*k/zoomP;
+  const rad=-sudut*Math.PI/180,dx=(e.clientX-seretP.x)*k,dy=(e.clientY-seretP.y)*k;
+  geserPX-=(dx*Math.cos(rad)-dy*Math.sin(rad))*(cermin?-1:1);geserPY-=dx*Math.sin(rad)+dy*Math.cos(rad);
   seretP={x:e.clientX,y:e.clientY};gambarPotong();
  }});
 const lepasP=e=>{jari.delete(e.pointerId);if(jari.size<2)jarakAwal=0;if(!jari.size)seretP=null};
 cvP.addEventListener("pointerup",lepasP);cvP.addEventListener("pointercancel",lepasP);
-
-$$("[data-strip]").forEach(b=>b.onclick=()=>{
- SEMUA.forEach(t=>$("#tab-"+t).hidden=true);$("#beranda").hidden=false;
- $$("[data-strip]").forEach(x=>x.classList.toggle("aktif",x===b));
- const tujuan=b.dataset.strip==="foto"?$$(".kategori")[0]:b.dataset.strip==="dokumen"?$$(".kategori")[1]:null;
- window.scrollTo({top:tujuan?tujuan.offsetTop-16:0,behavior:"smooth"});
-});
-
