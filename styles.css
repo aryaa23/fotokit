@@ -121,3 +121,23 @@ body{background:#F5F9F8;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .grid .kartu:last-child:nth-child(odd) .ikon{flex:none}
 .perkenalan{padding:20px}
 @media(min-width:900px){body{padding-bottom:0}}
+
+/* Beranda v29 */
+html,body{overflow-x:hidden}
+.beresin{background:#E3F2EF;border-radius:28px;padding:22px;margin:4px 0 8px;color:#132A27}
+.beresin h2{margin:0 0 6px;font-size:26px}
+.beresin p{margin:0 0 16px;color:#5B6F6C;font-weight:600}
+.pilihfile{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;background:#0F766E;color:#fff;font-weight:850;border-radius:999px;cursor:pointer;padding:12px 20px}
+.pilihfile .material-symbols-rounded{font-size:25px}
+.cocokgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.cocokgrid button{min-height:52px;border:0;background:#fff;color:#132A27;font:inherit;font-weight:800;border-radius:16px;cursor:pointer;padding:10px}
+.siap{display:grid;gap:8px}
+.siapbaris{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px 16px;font:inherit;text-align:left;cursor:pointer;color:#132A27}
+.siapteks{flex:1;min-width:0}.siapteks b{display:block}.siapteks small{color:#5B6F6C;font-weight:600}
+.siapbaris .panah{color:#0F766E;font-size:26px}
+.langkah{display:grid;gap:8px;padding:2px 0 6px 12px}
+.langkah button{min-height:50px;border:0;background:#E3F2EF;color:#0F766E;font:inherit;font-weight:800;text-align:left;border-radius:14px;padding:12px 16px;cursor:pointer}
+.cepat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cepat button{min-height:92px;border:1px solid var(--line);background:#fff;border-radius:20px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 4px;color:#132A27}
+.cepat b{font-size:13px;line-height:1.2}
+.kartu,.stripbawah button{min-height:48px}

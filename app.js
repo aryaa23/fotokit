@@ -1,6 +1,7 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const kb=n=>n>=1048576?(n/1048576).toFixed(2)+" MB":Math.round(n/1024)+" KB";
 const SEMUA=["kompres","pasfoto","format","bg","pdf","potong","gabung","kecilpdf","ocr","ttd"];
+function buka(alat){$("#beranda").hidden=true;SEMUA.forEach(t=>$("#tab-"+t).hidden=t!==alat);window.scrollTo({top:0,behavior:"smooth"})}
 $$("[data-buka]").forEach(b=>b.onclick=()=>{$("#beranda").hidden=true;SEMUA.forEach(t=>$("#tab-"+t).hidden=t!==b.dataset.buka);window.scrollTo({top:0,behavior:"smooth"})});
 $$("[data-kembali]").forEach(b=>b.onclick=()=>{SEMUA.forEach(t=>$("#tab-"+t).hidden=true);$("#beranda").hidden=false;window.scrollTo({top:0,behavior:"smooth"})});
 function chips(id){const el=$(id);el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;[...el.children].forEach(x=>x.classList.toggle("aktif",x===b))});return()=>el.querySelector(".aktif")}
@@ -246,4 +247,31 @@ $$("[data-strip]").forEach(b=>b.onclick=()=>{
  $$("[data-strip]").forEach(x=>x.classList.toggle("aktif",x===b));
  const tujuan=b.dataset.strip==="foto"?$$(".kategori")[0]:b.dataset.strip==="dokumen"?$$(".kategori")[1]:null;
  window.scrollTo({top:tujuan?tujuan.offsetTop-16:0,behavior:"smooth"});
+});
+
+/* Beranda: pilih file, tampilkan alat cocok, file terbawa */
+const ALAT_FILE={
+ foto:[["kompres","Kompres","fileKompres"],["pasfoto","Pas Foto","filePas"],["bg","Hapus Background","fileBg"],["format","Ubah Format","fileFormat"],["pdf","Foto jadi PDF","filePdf"],["potong","Putar & Potong","filePotong"],["ocr","Foto jadi Teks","fileOcr"]],
+ pdf:[["gabung","Gabung PDF","fileGabung"],["kecilpdf","Perkecil PDF","fileKecilPdf"]]
+};
+let fileBerandaPilihan=null;
+$("#fileBeranda").onchange=e=>{
+ const f=e.target.files[0];if(!f)return;fileBerandaPilihan=f;
+ const jenis=f.type==="application/pdf"||f.name.toLowerCase().endsWith(".pdf")?"pdf":"foto";
+ $("#namaFileBeranda").textContent=f.name+" · "+kb(f.size)+" — pilih alatnya:";
+ const g=$("#cocokGrid");g.innerHTML="";
+ ALAT_FILE[jenis].forEach(([alat,label,inputId])=>{
+  const b=document.createElement("button");b.textContent=label;
+  b.onclick=()=>{
+   buka(alat);
+   const input=document.getElementById(inputId);
+   if(input){const dt=new DataTransfer();dt.items.add(fileBerandaPilihan);input.files=dt.files;input.dispatchEvent(new Event("change"))}
+  };
+  g.append(b);
+ });
+ $("#alatCocok").hidden=false;
+};
+$$("[data-siap]").forEach(b=>b.onclick=()=>{
+ const panel=$("#langkah-"+b.dataset.siap),bukaPanel=panel.hidden;
+ $$(".langkah").forEach(p=>p.hidden=true);panel.hidden=!bukaPanel;
 });

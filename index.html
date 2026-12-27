@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-baru-192.png" type="image/png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0">
-<link rel="stylesheet" href="styles.css?v=28">
+<link rel="stylesheet" href="styles.css?v=29">
 </head>
 <body>
 <aside class="sidebar">
@@ -27,18 +27,52 @@
   <button data-buka="ttd"><span class="material-symbols-rounded">draw</span> Tanda Tangan</button>
 </aside>
 <header>
-  <img src="logo-baru.png?v=28" alt="" width="64" height="49">
-  <div><h1>foto<span>kit</span></h1><p>Alat foto & dokumen gratis</p></div>
+  <img src="logo-baru.png?v=29" alt="" width="64" height="49">
+  <div><h1>foto<span>kit</span></h1><p>Diproses di HP kamu, tidak diupload</p></div>
 </header>
 <main>
-  <p class="aman">Foto kamu diproses di HP ini saja. Tidak diupload ke mana pun.</p>
   <div id="beranda">
-    <div class="perkenalan"><div class="blob blob1"></div><div class="blob blob2"></div>
-      <h2>Foto & dokumen lamaran, <span>beres dari HP.</span></h2>
-      <p>Kompres, pas foto, PDF, dan tanda tangan. Gratis, tanpa daftar.</p>
-      <button class="mulai" onclick="window.scrollTo({top:document.querySelector('.salam').offsetTop-70,behavior:'smooth'})">Mulai</button>
+    <div class="beresin">
+      <h2>Mau beresin file?</h2>
+      <p>Pilih file-nya, nanti ditunjukkan alat yang cocok.</p>
+      <label class="pilihfile"><span class="material-symbols-rounded">upload_file</span> Pilih foto atau PDF
+        <input type="file" id="fileBeranda" accept="image/*,.heic,.heif,application/pdf" hidden>
+      </label>
+      <div id="alatCocok" hidden>
+        <p id="namaFileBeranda" class="info"></p>
+        <div class="cocokgrid" id="cocokGrid"></div>
+      </div>
     </div>
-    <h2 class="salam">Mau ngapain hari ini?</h2>
+
+    <h3 class="kategori">Lagi nyiapin apa?</h3>
+    <div class="siap">
+      <button class="siapbaris" data-siap="lamaran"><span class="ikon biru"><span class="material-symbols-rounded">work</span></span><span class="siapteks"><b>Lamaran kerja</b><small>Pas Foto · Tanda Tangan · Gabung PDF</small></span><span class="material-symbols-rounded panah">expand_more</span></button>
+      <div class="langkah" id="langkah-lamaran" hidden>
+        <button data-buka="pasfoto">1. Buat Pas Foto</button>
+        <button data-buka="ttd">2. Buat Tanda Tangan</button>
+        <button data-buka="gabung">3. Gabung PDF berkas lamaran</button>
+      </div>
+      <button class="siapbaris" data-siap="sekolah"><span class="ikon hijau"><span class="material-symbols-rounded">school</span></span><span class="siapteks"><b>Daftar sekolah</b><small>Pas Foto · Perkecil PDF</small></span><span class="material-symbols-rounded panah">expand_more</span></button>
+      <div class="langkah" id="langkah-sekolah" hidden>
+        <button data-buka="pasfoto">1. Buat Pas Foto</button>
+        <button data-buka="kecilpdf">2. Perkecil PDF berkas</button>
+      </div>
+      <button class="siapbaris" data-siap="ditolak"><span class="ikon merah"><span class="material-symbols-rounded">error</span></span><span class="siapteks"><b>Upload ditolak</b><small>Kompres · Ubah Format · Perkecil PDF</small></span><span class="material-symbols-rounded panah">expand_more</span></button>
+      <div class="langkah" id="langkah-ditolak" hidden>
+        <button data-buka="kompres">1. Kompres foto</button>
+        <button data-buka="format">2. Ubah Format foto</button>
+        <button data-buka="kecilpdf">3. Perkecil PDF</button>
+      </div>
+    </div>
+
+    <h3 class="kategori">Alat cepat</h3>
+    <div class="cepat">
+      <button data-buka="kompres"><span class="ikon biru"><span class="material-symbols-rounded">compress</span></span><b>Kompres</b></button>
+      <button data-buka="pasfoto"><span class="ikon merah"><span class="material-symbols-rounded">badge</span></span><b>Pas Foto</b></button>
+      <button data-buka="bg"><span class="ikon ungu"><span class="material-symbols-rounded">auto_fix_high</span></span><b>Hapus BG</b></button>
+      <button data-buka="gabung"><span class="ikon oranye"><span class="material-symbols-rounded">merge</span></span><b>Gabung PDF</b></button>
+    </div>
+
     <h3 class="kategori">Foto</h3>
     <div class="grid">
       <button class="kartu" data-buka="kompres"><span class="ikon biru"><span class="material-symbols-rounded">compress</span></span><b>Kompres</b><small>Kecilkan ukuran foto</small></button>
@@ -156,6 +190,6 @@
   <button data-strip="dokumen"><span class="material-symbols-rounded">folder</span>Dokumen</button>
 </nav>
 <footer>Made with ☕ by <a href="https://linktr.ee/ryaagoods" target="_blank" rel="noopener">RyaaGoods</a><br><small>© 2026 fotokit</small></footer>
-<script src="app.js?v=28"></script>
+<script src="app.js?v=29"></script>
 </body>
 </html>
