@@ -2,7 +2,7 @@
 let imgP=null,geserX=0,geserY=0,filePasAsli=null,zoomPas=1,modeHapus=false,kanvasBersih=null;
 async function gambarPas(){if(!imgP)return;const u=ukuran(),w=+u.dataset.w,h=+u.dataset.h,c=$("#canvasPas");c.width=w;c.height=h;c.hidden=false;const x=c.getContext("2d");const bg=latar().dataset.bg;
  if(bg){x.fillStyle=bg;x.fillRect(0,0,w,h)}
- const s=Math.max(w/imgP.naturalWidth,h/imgP.naturalHeight)*zoomPas,dw=imgP.naturalWidth*s,dh=imgP.naturalHeight*s;
+ const s=Math.max(w/(imgP.naturalWidth||imgP.width),h/(imgP.naturalHeight||imgP.height))*zoomPas,dw=(imgP.naturalWidth||imgP.width)*s,dh=(imgP.naturalHeight||imgP.height)*s;
  x.drawImage(imgP,(w-dw)/2+geserX,(h-dh)/2+geserY,dw,dh)}
 $("#filePas").onchange=async e=>{
  const f=e.target.files[0];if(!f)return;filePasAsli=f;imgP=await muat(f);geserX=geserY=0;zoomPas=1;kanvasBersih=null;
@@ -44,15 +44,15 @@ cv.addEventListener("pointermove",e=>{
   zoomPas=Math.min(3,Math.max(.4,zoomAwalPas*Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)/jarakPas));gambarPas();return}
  if(modeHapus&&seret&&imgP){
   if(!kanvasBersih){kanvasBersih=document.createElement("canvas");
-   kanvasBersih.width=imgP.naturalWidth;kanvasBersih.height=imgP.naturalHeight;
+   kanvasBersih.width=(imgP.naturalWidth||imgP.width);kanvasBersih.height=(imgP.naturalHeight||imgP.height);
    kanvasBersih.getContext("2d").drawImage(imgP,0,0)}
   const r=cv.getBoundingClientRect(),u=ukuran(),w=+u.dataset.w,h=+u.dataset.h;
-  const s=Math.max(w/imgP.naturalWidth,h/imgP.naturalHeight)*zoomPas;
-  const dw=imgP.naturalWidth*s,dh=imgP.naturalHeight*s;
+  const s=Math.max(w/(imgP.naturalWidth||imgP.width),h/(imgP.naturalHeight||imgP.height))*zoomPas;
+  const dw=(imgP.naturalWidth||imgP.width)*s,dh=(imgP.naturalHeight||imgP.height)*s;
   const px=((e.clientX-r.left)/r.width*w-((w-dw)/2+geserX))/s;
   const py=((e.clientY-r.top)/r.height*h-((h-dh)/2+geserY))/s;
   const kx=kanvasBersih.getContext("2d");kx.globalCompositeOperation="destination-out";
-  kx.beginPath();kx.arc(px,py,imgP.naturalWidth*.045,0,7);kx.fill();
+  kx.beginPath();kx.arc(px,py,(imgP.naturalWidth||imgP.width)*.045,0,7);kx.fill();
   imgP=kanvasBersih;gambarPas();
  }});
 const lepasPas=e=>{jariPas.delete(e.pointerId);if(jariPas.size<2)jarakPas=0};
