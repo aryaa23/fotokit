@@ -1,11 +1,11 @@
 /* Pas foto */
-let imgP=null,geserX=0,geserY=0,filePasAsli=null;
+let imgP=null,geserX=0,geserY=0,filePasAsli=null,zoomPas=1,modeHapus=false,kanvasBersih=null;
 async function gambarPas(){if(!imgP)return;const u=ukuran(),w=+u.dataset.w,h=+u.dataset.h,c=$("#canvasPas");c.width=w;c.height=h;c.hidden=false;const x=c.getContext("2d");const bg=latar().dataset.bg;
  if(bg){x.fillStyle=bg;x.fillRect(0,0,w,h)}
- const s=Math.max(w/imgP.naturalWidth,h/imgP.naturalHeight),dw=imgP.naturalWidth*s,dh=imgP.naturalHeight*s;
+ const s=Math.max(w/imgP.naturalWidth,h/imgP.naturalHeight)*zoomPas,dw=imgP.naturalWidth*s,dh=imgP.naturalHeight*s;
  x.drawImage(imgP,(w-dw)/2+geserX,(h-dh)/2+geserY,dw,dh)}
 $("#filePas").onchange=async e=>{
- const f=e.target.files[0];if(!f)return;filePasAsli=f;imgP=await muat(f);geserX=geserY=0;
+ const f=e.target.files[0];if(!f)return;filePasAsli=f;imgP=await muat(f);geserX=geserY=0;zoomPas=1;kanvasBersih=null;
  $("#btnPas").disabled=false;$("#unduhPas").hidden=true;gambarPas();
  $("#barPas").hidden=false;$("#infoPas").textContent="Mengunduh model AI pertama kali sekitar 40 MB, tunggu ya. Foto tetap bisa dibuat tanpa nunggu.";
  try{
@@ -28,3 +28,32 @@ $("#btnPas").onclick=async()=>{
  const btn=$("#btnPas"),bg=latar().dataset.bg,a=$("#unduhPas");
  await gambarPas();const blob=await canvasBlob(cv,"image/jpeg",.92);a.href=URL.createObjectURL(blob);a.hidden=false;a.click()};
 
+
+/* Zoom cubit + tombol, hapus objek gosok */
+$("#zoomInPas").onclick=()=>{zoomPas=Math.min(3,zoomPas*1.2);gambarPas()};
+$("#zoomOutPas").onclick=()=>{zoomPas=Math.max(.4,zoomPas/1.2);gambarPas()};
+$("#modeHapusPas").onclick=e=>{modeHapus=!modeHapus;e.target.classList.toggle("aktif",modeHapus);
+ $("#infoPas").textContent=modeHapus?"Mode hapus objek: gosok bagian foto yang mau dibuang.":"Geser foto buat atur posisi wajah."};
+const jariPas=new Map();let jarakPas=0,zoomAwalPas=1;
+cv.style.touchAction="none";
+cv.addEventListener("pointerdown",e=>{jariPas.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(jariPas.size===2){const p=[...jariPas.values()];jarakPas=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);zoomAwalPas=zoomPas}});
+cv.addEventListener("pointermove",e=>{
+ if(jariPas.has(e.pointerId))jariPas.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(jariPas.size===2&&jarakPas){const p=[...jariPas.values()];
+  zoomPas=Math.min(3,Math.max(.4,zoomAwalPas*Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)/jarakPas));gambarPas();return}
+ if(modeHapus&&seret&&imgP){
+  if(!kanvasBersih){kanvasBersih=document.createElement("canvas");
+   kanvasBersih.width=imgP.naturalWidth;kanvasBersih.height=imgP.naturalHeight;
+   kanvasBersih.getContext("2d").drawImage(imgP,0,0)}
+  const r=cv.getBoundingClientRect(),u=ukuran(),w=+u.dataset.w,h=+u.dataset.h;
+  const s=Math.max(w/imgP.naturalWidth,h/imgP.naturalHeight)*zoomPas;
+  const dw=imgP.naturalWidth*s,dh=imgP.naturalHeight*s;
+  const px=((e.clientX-r.left)/r.width*w-((w-dw)/2+geserX))/s;
+  const py=((e.clientY-r.top)/r.height*h-((h-dh)/2+geserY))/s;
+  const kx=kanvasBersih.getContext("2d");kx.globalCompositeOperation="destination-out";
+  kx.beginPath();kx.arc(px,py,imgP.naturalWidth*.045,0,7);kx.fill();
+  imgP=kanvasBersih;gambarPas();
+ }});
+const lepasPas=e=>{jariPas.delete(e.pointerId);if(jariPas.size<2)jarakPas=0};
+cv.addEventListener("pointerup",lepasPas);cv.addEventListener("pointercancel",lepasPas);
