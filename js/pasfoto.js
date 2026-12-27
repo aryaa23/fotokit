@@ -7,16 +7,16 @@ async function gambarPas(){if(!imgP)return;const u=ukuran(),w=+u.dataset.w,h=+u.
 $("#filePas").onchange=async e=>{
  const f=e.target.files[0];if(!f)return;filePasAsli=f;imgP=await muat(f);geserX=geserY=0;
  $("#btnPas").disabled=false;$("#unduhPas").hidden=true;gambarPas();
- $("#infoPas").textContent="Mengunduh model AI pertama kali sekitar 40 MB, tunggu ya. Foto tetap bisa dibuat tanpa nunggu.";
+ $("#barPas").hidden=false;$("#infoPas").textContent="Mengunduh model AI pertama kali sekitar 40 MB, tunggu ya. Foto tetap bisa dibuat tanpa nunggu.";
  try{
   const {removeBackground}=await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm");
   const hasilBg=await Promise.race([
-   removeBackground(f,{model:"isnet",progress:(k,cur,tot)=>{if(tot)$("#infoPas").textContent="Mengunduh model AI "+Math.round(cur/tot*100)+"% (sekali saja, sekitar 40 MB)..."}}),
+   removeBackground(f,{model:"isnet",progress:(k,cur,tot)=>{if(tot){const pc=Math.round(cur/tot*100);$("#infoPas").textContent="Mengunduh model AI "+pc+"% (sekali saja, sekitar 40 MB)...";$("#barPas i").style.width=Math.max(8,pc)+"%"}}}),
    new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),180000))
   ]);
   imgP=await muat(await bersihkanAlpha(hasilBg));
-  $("#infoPas").textContent="Background sudah bersih. Geser foto buat atur posisi wajah, lalu buat pas foto.";
- }catch(err){$("#infoPas").textContent="Background belum bisa dihapus otomatis, foto asli tetap bisa dipakai."}
+  $("#barPas").hidden=true;$("#infoPas").textContent="Background sudah bersih. Geser foto buat atur posisi wajah, lalu buat pas foto.";
+ }catch(err){$("#barPas").hidden=true;$("#infoPas").textContent="Background belum bisa dihapus otomatis, foto asli tetap bisa dipakai."}
  gambarPas();$("#btnPas").disabled=false;
 };
 $("#ukuranChips").addEventListener("click",gambarPas);$("#latarChips").addEventListener("click",gambarPas);

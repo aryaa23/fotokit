@@ -150,3 +150,9 @@ html,body{overflow-x:hidden}
 .stripbawah .material-symbols-rounded{font-size:24px}
 body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 @media(min-width:900px){body{padding-bottom:0}}
+
+/* Bar progres AI */
+.barai{height:12px;background:#E3F2EF;border-radius:999px;overflow:hidden;margin:10px 0}
+.barai i{display:block;height:100%;width:35%;border-radius:999px;background:linear-gradient(90deg,#0F766E,#14b8a6,#0F766E);background-size:200% 100%;animation:barjalan 1.2s linear infinite;transition:width .3s}
+@keyframes barjalan{from{background-position:0 0}to{background-position:200% 0}}
+@media(prefers-reduced-motion:reduce){.barai i{animation:none}}
