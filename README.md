@@ -1,16 +1,18 @@
 <div align="center">
 
-<img src="logo-full.png" width="420" alt="Logo FotoKit">
+<img src="logo-full.png" width="360" alt="Logo FotoKit">
 
 # FotoKit
 
-**Alat foto gratis, semua di HP.**
+**Alat foto dan dokumen gratis, semua diproses di HP kamu.**
 
-Tools foto gratis buat orang awam. Semua proses di HP kamu, foto tidak diupload ke mana pun.
+Tanpa daftar akun. Tanpa iklan. Tanpa upload.
 
-[![Live](https://img.shields.io/badge/live-aryaa23.github.io%2Ffotokit-3478F6?style=flat-square)](https://aryaa23.github.io/fotokit/)
-[![PWA](https://img.shields.io/badge/PWA-installable-FFE28A?style=flat-square)](#)
-[![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
+[ Buka FotoKit ](https://aryaa23.github.io/fotokit/) · [Laporkan masalah](https://github.com/aryaa23/fotokit/issues)
+
+[![Live](https://img.shields.io/badge/live-aryaa23.github.io%2Ffotokit-0F766E?style=flat-square)](https://aryaa23.github.io/fotokit/)
+[![PWA](https://img.shields.io/badge/PWA-bisa%20diinstall-0F766E?style=flat-square)](#)
+[![License](https://img.shields.io/badge/license-MIT-0F766E?style=flat-square)](LICENSE)
 
 </div>
 
@@ -18,45 +20,60 @@ Tools foto gratis buat orang awam. Semua proses di HP kamu, foto tidak diupload 
 
 ## Tentang
 
-FotoKit adalah tools foto sederhana berbahasa Indonesia untuk kebutuhan sehari-hari: mengecilkan foto untuk upload lamaran, KTP, atau ijazah, membuat pas foto, mengubah format gambar, dan menghapus background. Tanpa daftar akun, tanpa iklan, tanpa upload.
+FotoKit adalah tools foto dan dokumen berbahasa Indonesia untuk orang awam, terutama pelamar kerja yang sering berurusan dengan pas foto, berkas lamaran, dan batas ukuran upload. Semua alat berjalan langsung di browser HP, jadi file tidak pernah meninggalkan perangkat.
 
 ## Fitur
 
-- **Kompres foto** — bisa banyak sekaligus termasuk HEIC dari iPhone, target 100 KB, 200 KB, 500 KB, atau 1 MB, hasil tampil ukuran sebelum-sesudah dan persen hemat
-- **Pas foto** — ukuran 2×3, 3×4, 4×6, latar merah atau biru, posisi wajah bisa digeser
+### Foto
+
+- **Kompres foto** — banyak sekaligus termasuk HEIC dari iPhone, target 100 KB sampai 1 MB, hasil tampil ukuran sebelum dan sesudah
+- **Pas foto** — ukuran 2x3, 3x4, 4x6, background dihapus otomatis dengan AI, latar merah atau biru, bisa zoom dan hapus objek sisa
+- **Hapus background** — model AI berjalan di HP, hasil PNG transparan
+- **Putar dan potong** — rapikan foto miring, cubit untuk zoom
 - **Ubah format** — JPG, PNG, dan WebP
-- **Hapus background** — otomatis dengan model AI yang berjalan di HP, hasil PNG transparan
-- **Foto jadi PDF, gabung PDF, perkecil PDF** — paket dokumen lamaran kerja
-- **Foto jadi teks (OCR)** — baca teks dokumen bahasa Indonesia dan Inggris di HP
-- **Tanda tangan** — gambar tanda tangan dan unduh PNG transparan
 
-## Privasi: lokal, tidak menyimpan data
+### Dokumen
 
-Semua pemrosesan berjalan **lokal di browser perangkat pengguna**:
+- **Foto jadi PDF** — banyak foto jadi satu PDF A4
+- **Gabung PDF** — CV, ijazah, dan KTP jadi satu berkas
+- **Perkecil PDF** — biar lolos batas upload
+- **Foto jadi teks** — OCR dokumen bahasa Indonesia dan Inggris
+- **Tanda tangan** — gambar tanda tangan, unduh PNG transparan
 
-- Foto **tidak pernah diupload** ke server mana pun
+## Cara pakai
+
+1. Buka [aryaa23.github.io/fotokit](https://aryaa23.github.io/fotokit/)
+2. Pilih foto atau PDF dari beranda, alat yang cocok langsung ditampilkan
+3. Proses, lalu unduh hasilnya
+
+FotoKit juga bisa diinstall sebagai aplikasi dari menu browser, tanpa lewat Play Store.
+
+## Privasi
+
+- Foto dan dokumen **tidak pernah diupload** ke server mana pun
 - **Tidak ada database** dan tidak ada penyimpanan data pengguna
-- Tidak ada akun, tidak ada pelacakan, tidak ada analitik
-- Model AI hapus background diunduh sekali lalu berjalan di perangkat; foto tetap di perangkat
-- Satu-satunya yang tersimpan di browser adalah cache aplikasi PWA agar bisa dibuka lagi dengan cepat
-
-## Open source
-
-Kode FotoKit sendiri berlisensi **MIT**; library pihak ketiga mengikuti lisensinya masing-masing, termasuk IMG.LY background-removal yang berlisensi **AGPL**. Kode bebas dipelajari, dipakai, diubah, dan dibagikan dengan mencantumkan lisensi aslinya. Lihat file [LICENSE](LICENSE).
-
-## Kredit & Inspirasi
-
-Kode FotoKit ditulis sendiri, dengan ide dan library open source dari:
-
-- [Pic Smaller](https://github.com/joye61/pic-smaller) (MIT) — inspirasi kompres banyak foto sekaligus dan dukungan HEIC
-- [IMG.LY background-removal](https://github.com/imgly/background-removal-js) (**AGPL**, bukan MIT) — model AI hapus background yang berjalan di browser
-- [heic2any](https://github.com/alexcorvi/heic2any) (MIT) — konversi foto HEIC iPhone di browser
-- [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache-2.0) — OCR teks dari foto di browser
-- [pdf-lib](https://github.com/Hopding/pdf-lib) (MIT) dan [PDF.js](https://github.com/mozilla/pdf.js) (Apache-2.0) — gabung dan perkecil PDF
+- Tidak ada akun, pelacakan, atau analitik
+- Model AI hapus background diunduh sekali sekitar 40 MB, lalu berjalan di perangkat
+- Satu-satunya yang tersimpan di browser adalah cache aplikasi agar bisa dibuka lagi dengan cepat
 
 ## Teknologi
 
-HTML, CSS, dan JavaScript polos tanpa framework dan tanpa backend. PWA yang bisa diinstall di Android dan iPhone, dihosting gratis di GitHub Pages.
+HTML, CSS, dan JavaScript polos tanpa framework dan tanpa backend. PWA yang dihosting gratis di GitHub Pages, kode dipisah per alat di folder `js/`.
+
+## Kredit
+
+Kode FotoKit ditulis sendiri, dengan ide dan library open source dari:
+
+- [Pic Smaller](https://github.com/joye61/pic-smaller) (MIT) — inspirasi kompres banyak foto dan dukungan HEIC
+- [IMG.LY background-removal](https://github.com/imgly/background-removal-js) (AGPL) — model AI hapus background di browser
+- [heic2any](https://github.com/alexcorvi/heic2any) (MIT) — konversi foto HEIC iPhone
+- [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache-2.0) — OCR teks dari foto
+- [pdf-lib](https://github.com/Hopding/pdf-lib) (MIT) dan [PDF.js](https://github.com/mozilla/pdf.js) (Apache-2.0) — gabung dan perkecil PDF
+- [jsPDF](https://github.com/parallax/jsPDF) (MIT) — foto jadi PDF
+
+## Lisensi
+
+Kode FotoKit berlisensi [MIT](LICENSE). Library pihak ketiga mengikuti lisensinya masing-masing, termasuk IMG.LY background-removal yang berlisensi AGPL.
 
 ---
 
