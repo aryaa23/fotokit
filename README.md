@@ -53,7 +53,7 @@ FotoKit juga bisa diinstall sebagai aplikasi dari menu browser, tanpa lewat Play
 - Foto dan dokumen **tidak pernah diupload** ke server mana pun
 - **Tidak ada database** dan tidak ada penyimpanan data pengguna
 - Tidak ada akun, pelacakan, atau analitik
-- Model AI hapus background diunduh sekali sekitar 40 MB, lalu berjalan di perangkat
+- Model AI hapus background diunduh sekali sekitar 80 MB, lalu berjalan di perangkat
 - Satu-satunya yang tersimpan di browser adalah cache aplikasi agar bisa dibuka lagi dengan cepat
 
 ## Teknologi
